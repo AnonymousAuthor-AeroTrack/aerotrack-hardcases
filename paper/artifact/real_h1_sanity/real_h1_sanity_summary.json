@@ -1,0 +1,71 @@
+{
+  "case_count": 8,
+  "detection_threshold": 0.5,
+  "interpretation": "contextual real-H1 strong-candidate sanity check only; these cases are not used for main HardCases v0.1 threshold calibration, Pd/FPR claims, or ecological validity claims",
+  "manifest": "data/aerotrack/manifests/real_h1_sanity_v0_1.csv",
+  "method_count": 4,
+  "methods": [
+    "fixed_threshold",
+    "scan_local",
+    "naive_smoother",
+    "aerotrack_current"
+  ],
+  "min_cells": 50,
+  "missing_output_count": 0,
+  "missing_outputs": [],
+  "output_root": "<output_root>",
+  "outputs": {
+    "manifest_csv": "paper/artifact/real_h1_sanity/real_h1_sanity_manifest.csv",
+    "scores_csv": "paper/artifact/real_h1_sanity/real_h1_sanity_scores.csv",
+    "summary_csv": "paper/artifact/real_h1_sanity/real_h1_sanity_summary.csv",
+    "summary_json": "paper/artifact/real_h1_sanity/real_h1_sanity_summary.json"
+  },
+  "radar_count": 5,
+  "raw_root": "<raw_root>",
+  "summary_by_method": [
+    {
+      "available_case_count": 8,
+      "max_p_bio_max": 0.9911149740219116,
+      "mean_p_bio_mean": 0.6511271744966507,
+      "median_cells_gt_0_9": 1822.0,
+      "median_cells_gt_threshold": 4601.5,
+      "method": "aerotrack_current",
+      "min_cells_gt_threshold": 2117,
+      "sanity_alert_count": 8,
+      "sanity_alert_rate": 1.0
+    },
+    {
+      "available_case_count": 8,
+      "max_p_bio_max": 0.9911149740219116,
+      "mean_p_bio_mean": 0.6511271744966507,
+      "median_cells_gt_0_9": 1822.0,
+      "median_cells_gt_threshold": 4601.5,
+      "method": "fixed_threshold",
+      "min_cells_gt_threshold": 2117,
+      "sanity_alert_count": 8,
+      "sanity_alert_rate": 1.0
+    },
+    {
+      "available_case_count": 8,
+      "max_p_bio_max": 0.9911149740219116,
+      "mean_p_bio_mean": 0.6511271744966507,
+      "median_cells_gt_0_9": 1822.0,
+      "median_cells_gt_threshold": 4601.5,
+      "method": "naive_smoother",
+      "min_cells_gt_threshold": 2117,
+      "sanity_alert_count": 8,
+      "sanity_alert_rate": 1.0
+    },
+    {
+      "available_case_count": 8,
+      "max_p_bio_max": 0.9911149740219116,
+      "mean_p_bio_mean": 0.6511271744966507,
+      "median_cells_gt_0_9": 1822.0,
+      "median_cells_gt_threshold": 4601.5,
+      "method": "scan_local",
+      "min_cells_gt_threshold": 2117,
+      "sanity_alert_count": 8,
+      "sanity_alert_rate": 1.0
+    }
+  ]
+}

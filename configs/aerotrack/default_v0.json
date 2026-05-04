@@ -1,0 +1,29 @@
+{
+  "bio_threshold": 0.55,
+  "event_threshold": 0.65,
+  "min_reflectivity_dbz": 0.0,
+  "max_bio_reflectivity_dbz": 35.0,
+  "weather_rhohv_threshold": 0.9,
+  "smoothing_alpha": 0.65,
+  "reliability_threshold": 0.55,
+  "enable_curtailment_candidate": false,
+  "tbd": {
+    "r_max_bins": 2,
+    "d_max_bins": 1,
+    "lambda_v": 0.08,
+    "lambda_d": 0.04,
+    "lambda_a": 0.03,
+    "top_p_per_frame": 128,
+    "max_paths": 1,
+    "presence_mode": "topk_mean_active",
+    "presence_topk_frac_active": 0.5,
+    "score_threshold": 0.02
+  },
+  "mixture": {
+    "bird_mean": [12.0, 2.5],
+    "bird_var": [25.0, 2.0],
+    "insect_mean": [3.0, 0.8],
+    "insect_var": [9.0, 0.5],
+    "prior_bird": 0.5
+  }
+}

@@ -1,0 +1,79 @@
+[
+  {
+    "feature_set": "fixed_threshold_proxy",
+    "event_scorer": "large_component_mass_top3",
+    "target_fpr": 0.05,
+    "boundary_h0_case_count": 8,
+    "boundary_h0_alert_count": 0,
+    "boundary_h0_realized_fpr": 0.0,
+    "max_event_score": 0.0,
+    "event_threshold": 5.938229871841017,
+    "event_threshold_policy": "train_h0_quantile"
+  },
+  {
+    "feature_set": "naive_smoother_alpha065",
+    "event_scorer": "large_component_mass_top3",
+    "target_fpr": 0.05,
+    "boundary_h0_case_count": 8,
+    "boundary_h0_alert_count": 0,
+    "boundary_h0_realized_fpr": 0.0,
+    "max_event_score": 0.0,
+    "event_threshold": 6.070265054798966,
+    "event_threshold_policy": "train_h0_quantile"
+  },
+  {
+    "feature_set": "level2_fixed_threshold",
+    "event_scorer": "large_component_mass_top3",
+    "target_fpr": 0.05,
+    "boundary_h0_case_count": 8,
+    "boundary_h0_alert_count": 0,
+    "boundary_h0_realized_fpr": 0.0,
+    "max_event_score": 0.0,
+    "event_threshold": 5e-324,
+    "event_threshold_policy": "finite_sample_conservative"
+  },
+  {
+    "feature_set": "level2_naive_smoother_alpha065",
+    "event_scorer": "large_component_mass_top3",
+    "target_fpr": 0.05,
+    "boundary_h0_case_count": 8,
+    "boundary_h0_alert_count": 0,
+    "boundary_h0_realized_fpr": 0.0,
+    "max_event_score": 0.0,
+    "event_threshold": 5e-324,
+    "event_threshold_policy": "finite_sample_conservative"
+  },
+  {
+    "feature_set": "raw",
+    "event_scorer": "large_component_mass_top3",
+    "target_fpr": 0.05,
+    "boundary_h0_case_count": 8,
+    "boundary_h0_alert_count": 2,
+    "boundary_h0_realized_fpr": 0.25,
+    "max_event_score": 5.297311377967463,
+    "event_threshold": 4.910483523285141,
+    "event_threshold_policy": "train_h0_quantile"
+  },
+  {
+    "feature_set": "raw_rvfm",
+    "event_scorer": "large_component_mass_top3",
+    "target_fpr": 0.05,
+    "boundary_h0_case_count": 8,
+    "boundary_h0_alert_count": 0,
+    "boundary_h0_realized_fpr": 0.0,
+    "max_event_score": 4.78175104069663,
+    "event_threshold": 4.781751040696631,
+    "event_threshold_policy": "finite_sample_conservative"
+  },
+  {
+    "feature_set": "rvfm",
+    "event_scorer": "large_component_mass_top3",
+    "target_fpr": 0.05,
+    "boundary_h0_case_count": 8,
+    "boundary_h0_alert_count": 0,
+    "boundary_h0_realized_fpr": 0.0,
+    "max_event_score": 5.136317577461392,
+    "event_threshold": 5.1363175774613925,
+    "event_threshold_policy": "finite_sample_conservative"
+  }
+]

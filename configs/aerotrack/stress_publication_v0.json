@@ -1,0 +1,41 @@
+{
+  "benchmark_id": "aerotrack_stress_publication_v0",
+  "description": "Publication-path stress benchmark defaults. Raw data are planned and fetched separately with storage checks.",
+  "data_root": "data/aerotrack",
+  "run_root": "runs/aerotrack/stress_publication_v0",
+  "default_radars": ["KTLX", "KLOT", "KIND", "KDVN", "KHGX", "KMPX"],
+  "default_years": [2021, 2022, 2023, 2024],
+  "target_case_count": 72,
+  "split_counts": {
+    "train": 28,
+    "validation": 18,
+    "test": 26
+  },
+  "holdout_radars": ["KHGX"],
+  "download_defaults": {
+    "providers": ["nexrad", "mrms", "hrrr", "gfs"],
+    "reserve_gb": 25.0,
+    "max_download_gb": 250.0,
+    "nexrad_max_files": 24,
+    "mrms_max_files_per_product": 2,
+    "mrms_products": [
+      "PrecipRate_00.00",
+      "MergedReflectivityQCComposite_00.50",
+      "RadarQualityIndex_00.00",
+      "ReflectivityAtLowestAltitude_00.50"
+    ]
+  },
+  "operating_points": {
+    "false_event_rates": [0.01, 0.05, 0.10],
+    "event_alert_fraction": 0.01
+  },
+  "go_no_go": {
+    "low_snr_lift_vs_fixed": 0.15,
+    "low_snr_lift_vs_naive": 0.08,
+    "dropout_reduction_vs_scan_local": 0.25,
+    "dropout_reduction_vs_naive": 0.15,
+    "max_strong_event_density_relative_error": 0.15,
+    "max_direction_error_deg": 15.0,
+    "min_brier_improvement_vs_scan_local": 0.10
+  }
+}

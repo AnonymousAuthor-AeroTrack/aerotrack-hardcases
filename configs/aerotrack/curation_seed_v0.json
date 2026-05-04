@@ -1,0 +1,27 @@
+{
+  "curation_id": "aerotrack_curation_seed_v0",
+  "description": "Initial AeroTrack curation pairs. Labels are candidate labels derived from diagnostics, not independent field truth.",
+  "label_policies": [
+    "positive_candidate",
+    "h0_control_candidate",
+    "mixed_review_required",
+    "exclude_for_now"
+  ],
+  "assessment_pairs": [
+    {
+      "target_case_id": "ktlx_20230425_0300_candidate",
+      "calibration_case_id": "ktlx_20230115_1800_candidate",
+      "expected_target_label_policy": "positive_candidate",
+      "expected_control_label_policy": "h0_control_candidate",
+      "target_split": "validation",
+      "control_split": "train",
+      "notes": "April KTLX case was assessed as probable broad bioscatter against the January KTLX H0 control."
+    }
+  ],
+  "split_policy": {
+    "positive_candidate_default": "validation",
+    "h0_control_candidate_default": "train",
+    "mixed_review_required_default": "review",
+    "exclude_for_now_default": "review"
+  }
+}

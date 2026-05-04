@@ -1,0 +1,63 @@
+{
+  "model": "RVFM-NextVolume-TinySmoke",
+  "input": {
+    "T": 3,
+    "S": 1,
+    "A": 16,
+    "R": 16,
+    "data_channel_count": 9,
+    "aux_channel_count": 10
+  },
+  "patch": {
+    "pT": 1,
+    "pS": 1,
+    "pA": 8,
+    "pR": 8
+  },
+  "mask_ratio": 0.0,
+  "encoder": {
+    "hidden_dim": 32,
+    "layers": 1,
+    "heads": 4,
+    "dropout": 0.0,
+    "attention_dropout": 0.0
+  },
+  "decoder": {
+    "hidden_dim": 24,
+    "layers": 1,
+    "heads": 4,
+    "dropout": 0.0,
+    "attention_dropout": 0.0
+  },
+  "position": {
+    "max_time_tokens": 4,
+    "max_sweep_tokens": 2,
+    "max_azimuth_tokens": 4,
+    "max_range_tokens": 4
+  },
+  "runtime": {
+    "device": "cpu",
+    "precision": "fp32",
+    "batch_size": 1,
+    "grad_accum_steps": 1,
+    "num_workers": 0,
+    "pin_memory": false
+  },
+  "optimizer": {
+    "lr": 0.0003,
+    "weight_decay": 0.01,
+    "betas": [0.9, 0.95],
+    "grad_clip_norm": 1.0
+  },
+  "loss": {
+    "channel_weights": {
+      "reflectivity_dbz": 2.0,
+      "valid_mask": 0.5
+    }
+  },
+  "training": {
+    "max_steps": 2,
+    "log_every": 1,
+    "seed": 20260425
+  }
+}

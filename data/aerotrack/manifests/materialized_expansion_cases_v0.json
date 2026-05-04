@@ -1,0 +1,383 @@
+{
+  "benchmark_id": "aerotrack_materialized_local",
+  "cases": [
+    {
+      "case_id": "ktlx_20230425_0300_candidate",
+      "category": "migration_corridor_positive_candidate",
+      "end_utc": "2023-04-25T03:30:00Z",
+      "label_policy": "unlabeled_public_level2",
+      "local_paths": [
+        "data/aerotrack/raw/ktlx_20230425_0300_candidate/KTLX20230425_030349_V06",
+        "data/aerotrack/raw/ktlx_20230425_0300_candidate/KTLX20230425_030945_V06"
+      ],
+      "notes": "Prior AeroTrack diagnostics assessed this window as probable broad bioscatter against January KTLX H0.",
+      "site_id": "KTLX",
+      "source_uris": [
+        "https://unidata-nexrad-level2.s3.amazonaws.com/2023/04/25/KTLX/KTLX20230425_030349_V06",
+        "https://unidata-nexrad-level2.s3.amazonaws.com/2023/04/25/KTLX/KTLX20230425_030945_V06"
+      ],
+      "start_utc": "2023-04-25T03:00:00Z"
+    },
+    {
+      "case_id": "ktlx_20230115_1800_candidate",
+      "category": "winter_daytime_h0_control_candidate",
+      "end_utc": "2023-01-15T18:30:00Z",
+      "label_policy": "unlabeled_public_level2",
+      "local_paths": [
+        "data/aerotrack/raw/ktlx_20230115_1800_candidate/KTLX20230115_180110_V06",
+        "data/aerotrack/raw/ktlx_20230115_1800_candidate/KTLX20230115_180752_V06"
+      ],
+      "notes": "Control candidate paired with the April KTLX target.",
+      "site_id": "KTLX",
+      "source_uris": [
+        "https://unidata-nexrad-level2.s3.amazonaws.com/2023/01/15/KTLX/KTLX20230115_180110_V06",
+        "https://unidata-nexrad-level2.s3.amazonaws.com/2023/01/15/KTLX/KTLX20230115_180752_V06"
+      ],
+      "start_utc": "2023-01-15T18:00:00Z"
+    },
+    {
+      "case_id": "klot_20230512_0300_candidate",
+      "category": "great_lakes_spring_migration_candidate",
+      "end_utc": "2023-05-12T03:30:00Z",
+      "label_policy": "unlabeled_public_level2",
+      "local_paths": [
+        "data/aerotrack/raw/klot_20230512_0300_candidate/KLOT20230512_030011_V06",
+        "data/aerotrack/raw/klot_20230512_0300_candidate/KLOT20230512_030954_V06"
+      ],
+      "notes": "Spring night candidate for expansion diagnostics; not externally validated.",
+      "site_id": "KLOT",
+      "source_uris": [
+        "https://unidata-nexrad-level2.s3.amazonaws.com/2023/05/12/KLOT/KLOT20230512_030011_V06",
+        "https://unidata-nexrad-level2.s3.amazonaws.com/2023/05/12/KLOT/KLOT20230512_030954_V06"
+      ],
+      "start_utc": "2023-05-12T03:00:00Z"
+    },
+    {
+      "case_id": "klot_20230115_1800_candidate",
+      "category": "great_lakes_winter_daytime_h0_control_candidate",
+      "end_utc": "2023-01-15T18:30:00Z",
+      "label_policy": "unlabeled_public_level2",
+      "local_paths": [
+        "data/aerotrack/raw/klot_20230115_1800_candidate/KLOT20230115_180509_V06",
+        "data/aerotrack/raw/klot_20230115_1800_candidate/KLOT20230115_181453_V06"
+      ],
+      "notes": "Same-radar winter daytime control candidate for KLOT.",
+      "site_id": "KLOT",
+      "source_uris": [
+        "https://unidata-nexrad-level2.s3.amazonaws.com/2023/01/15/KLOT/KLOT20230115_180509_V06",
+        "https://unidata-nexrad-level2.s3.amazonaws.com/2023/01/15/KLOT/KLOT20230115_181453_V06"
+      ],
+      "start_utc": "2023-01-15T18:00:00Z"
+    },
+    {
+      "case_id": "kind_20230512_0400_candidate",
+      "category": "midwest_spring_migration_candidate",
+      "end_utc": "2023-05-12T04:30:00Z",
+      "label_policy": "unlabeled_public_level2",
+      "local_paths": [
+        "data/aerotrack/raw/kind_20230512_0400_candidate/KIND20230512_040517_V06",
+        "data/aerotrack/raw/kind_20230512_0400_candidate/KIND20230512_041230_V06"
+      ],
+      "notes": "Spring night candidate for expansion diagnostics; not externally validated.",
+      "site_id": "KIND",
+      "source_uris": [
+        "https://unidata-nexrad-level2.s3.amazonaws.com/2023/05/12/KIND/KIND20230512_040517_V06",
+        "https://unidata-nexrad-level2.s3.amazonaws.com/2023/05/12/KIND/KIND20230512_041230_V06"
+      ],
+      "start_utc": "2023-05-12T04:00:00Z"
+    },
+    {
+      "case_id": "kind_20230115_1800_candidate",
+      "category": "midwest_winter_daytime_h0_control_candidate",
+      "end_utc": "2023-01-15T18:30:00Z",
+      "label_policy": "unlabeled_public_level2",
+      "local_paths": [
+        "data/aerotrack/raw/kind_20230115_1800_candidate/KIND20230115_180700_V06",
+        "data/aerotrack/raw/kind_20230115_1800_candidate/KIND20230115_181354_V06"
+      ],
+      "notes": "Same-radar winter daytime control candidate for KIND.",
+      "site_id": "KIND",
+      "source_uris": [
+        "https://unidata-nexrad-level2.s3.amazonaws.com/2023/01/15/KIND/KIND20230115_180700_V06",
+        "https://unidata-nexrad-level2.s3.amazonaws.com/2023/01/15/KIND/KIND20230115_181354_V06"
+      ],
+      "start_utc": "2023-01-15T18:00:00Z"
+    },
+    {
+      "case_id": "kdvn_20230512_0300_candidate",
+      "category": "upper_midwest_spring_migration_candidate",
+      "end_utc": "2023-05-12T03:30:00Z",
+      "label_policy": "unlabeled_public_level2",
+      "local_paths": [
+        "data/aerotrack/raw/kdvn_20230512_0300_candidate/KDVN20230512_030357_V06",
+        "data/aerotrack/raw/kdvn_20230512_0300_candidate/KDVN20230512_030909_V06"
+      ],
+      "notes": "Spring night candidate for expansion diagnostics; not externally validated.",
+      "site_id": "KDVN",
+      "source_uris": [
+        "https://unidata-nexrad-level2.s3.amazonaws.com/2023/05/12/KDVN/KDVN20230512_030357_V06",
+        "https://unidata-nexrad-level2.s3.amazonaws.com/2023/05/12/KDVN/KDVN20230512_030909_V06"
+      ],
+      "start_utc": "2023-05-12T03:00:00Z"
+    },
+    {
+      "case_id": "kdvn_20230115_1800_candidate",
+      "category": "upper_midwest_winter_daytime_h0_control_candidate",
+      "end_utc": "2023-01-15T18:30:00Z",
+      "label_policy": "unlabeled_public_level2",
+      "local_paths": [
+        "data/aerotrack/raw/kdvn_20230115_1800_candidate/KDVN20230115_180354_V06",
+        "data/aerotrack/raw/kdvn_20230115_1800_candidate/KDVN20230115_181215_V06"
+      ],
+      "notes": "Same-radar winter daytime control candidate for KDVN.",
+      "site_id": "KDVN",
+      "source_uris": [
+        "https://unidata-nexrad-level2.s3.amazonaws.com/2023/01/15/KDVN/KDVN20230115_180354_V06",
+        "https://unidata-nexrad-level2.s3.amazonaws.com/2023/01/15/KDVN/KDVN20230115_181215_V06"
+      ],
+      "start_utc": "2023-01-15T18:00:00Z"
+    }
+  ],
+  "fetch_rows": [
+    {
+      "bucket": "unidata-nexrad-level2",
+      "case": {
+        "case_id": "ktlx_20230425_0300_candidate",
+        "category": "migration_corridor_positive_candidate",
+        "end_utc": "2023-04-25T03:30:00Z",
+        "label_policy": "unlabeled_public_level2",
+        "local_paths": [],
+        "notes": "Prior AeroTrack diagnostics assessed this window as probable broad bioscatter against January KTLX H0.",
+        "site_id": "KTLX",
+        "source_uris": [
+          "s3://unidata-nexrad-level2/2023/04/25/KTLX/"
+        ],
+        "start_utc": "2023-04-25T03:00:00Z"
+      },
+      "dry_run": false,
+      "local_paths": [
+        "data/aerotrack/raw/ktlx_20230425_0300_candidate/KTLX20230425_030349_V06",
+        "data/aerotrack/raw/ktlx_20230425_0300_candidate/KTLX20230425_030945_V06"
+      ],
+      "prefix": "2023/04/25/KTLX/",
+      "selected_keys": [
+        "2023/04/25/KTLX/KTLX20230425_030349_V06",
+        "2023/04/25/KTLX/KTLX20230425_030945_V06"
+      ],
+      "source_urls": [
+        "https://unidata-nexrad-level2.s3.amazonaws.com/2023/04/25/KTLX/KTLX20230425_030349_V06",
+        "https://unidata-nexrad-level2.s3.amazonaws.com/2023/04/25/KTLX/KTLX20230425_030945_V06"
+      ]
+    },
+    {
+      "bucket": "unidata-nexrad-level2",
+      "case": {
+        "case_id": "ktlx_20230115_1800_candidate",
+        "category": "winter_daytime_h0_control_candidate",
+        "end_utc": "2023-01-15T18:30:00Z",
+        "label_policy": "unlabeled_public_level2",
+        "local_paths": [],
+        "notes": "Control candidate paired with the April KTLX target.",
+        "site_id": "KTLX",
+        "source_uris": [
+          "s3://unidata-nexrad-level2/2023/01/15/KTLX/"
+        ],
+        "start_utc": "2023-01-15T18:00:00Z"
+      },
+      "dry_run": false,
+      "local_paths": [
+        "data/aerotrack/raw/ktlx_20230115_1800_candidate/KTLX20230115_180110_V06",
+        "data/aerotrack/raw/ktlx_20230115_1800_candidate/KTLX20230115_180752_V06"
+      ],
+      "prefix": "2023/01/15/KTLX/",
+      "selected_keys": [
+        "2023/01/15/KTLX/KTLX20230115_180110_V06",
+        "2023/01/15/KTLX/KTLX20230115_180752_V06"
+      ],
+      "source_urls": [
+        "https://unidata-nexrad-level2.s3.amazonaws.com/2023/01/15/KTLX/KTLX20230115_180110_V06",
+        "https://unidata-nexrad-level2.s3.amazonaws.com/2023/01/15/KTLX/KTLX20230115_180752_V06"
+      ]
+    },
+    {
+      "bucket": "unidata-nexrad-level2",
+      "case": {
+        "case_id": "klot_20230512_0300_candidate",
+        "category": "great_lakes_spring_migration_candidate",
+        "end_utc": "2023-05-12T03:30:00Z",
+        "label_policy": "unlabeled_public_level2",
+        "local_paths": [],
+        "notes": "Spring night candidate for expansion diagnostics; not externally validated.",
+        "site_id": "KLOT",
+        "source_uris": [
+          "s3://unidata-nexrad-level2/2023/05/12/KLOT/"
+        ],
+        "start_utc": "2023-05-12T03:00:00Z"
+      },
+      "dry_run": false,
+      "local_paths": [
+        "data/aerotrack/raw/klot_20230512_0300_candidate/KLOT20230512_030011_V06",
+        "data/aerotrack/raw/klot_20230512_0300_candidate/KLOT20230512_030954_V06"
+      ],
+      "prefix": "2023/05/12/KLOT/",
+      "selected_keys": [
+        "2023/05/12/KLOT/KLOT20230512_030011_V06",
+        "2023/05/12/KLOT/KLOT20230512_030954_V06"
+      ],
+      "source_urls": [
+        "https://unidata-nexrad-level2.s3.amazonaws.com/2023/05/12/KLOT/KLOT20230512_030011_V06",
+        "https://unidata-nexrad-level2.s3.amazonaws.com/2023/05/12/KLOT/KLOT20230512_030954_V06"
+      ]
+    },
+    {
+      "bucket": "unidata-nexrad-level2",
+      "case": {
+        "case_id": "klot_20230115_1800_candidate",
+        "category": "great_lakes_winter_daytime_h0_control_candidate",
+        "end_utc": "2023-01-15T18:30:00Z",
+        "label_policy": "unlabeled_public_level2",
+        "local_paths": [],
+        "notes": "Same-radar winter daytime control candidate for KLOT.",
+        "site_id": "KLOT",
+        "source_uris": [
+          "s3://unidata-nexrad-level2/2023/01/15/KLOT/"
+        ],
+        "start_utc": "2023-01-15T18:00:00Z"
+      },
+      "dry_run": false,
+      "local_paths": [
+        "data/aerotrack/raw/klot_20230115_1800_candidate/KLOT20230115_180509_V06",
+        "data/aerotrack/raw/klot_20230115_1800_candidate/KLOT20230115_181453_V06"
+      ],
+      "prefix": "2023/01/15/KLOT/",
+      "selected_keys": [
+        "2023/01/15/KLOT/KLOT20230115_180509_V06",
+        "2023/01/15/KLOT/KLOT20230115_181453_V06"
+      ],
+      "source_urls": [
+        "https://unidata-nexrad-level2.s3.amazonaws.com/2023/01/15/KLOT/KLOT20230115_180509_V06",
+        "https://unidata-nexrad-level2.s3.amazonaws.com/2023/01/15/KLOT/KLOT20230115_181453_V06"
+      ]
+    },
+    {
+      "bucket": "unidata-nexrad-level2",
+      "case": {
+        "case_id": "kind_20230512_0400_candidate",
+        "category": "midwest_spring_migration_candidate",
+        "end_utc": "2023-05-12T04:30:00Z",
+        "label_policy": "unlabeled_public_level2",
+        "local_paths": [],
+        "notes": "Spring night candidate for expansion diagnostics; not externally validated.",
+        "site_id": "KIND",
+        "source_uris": [
+          "s3://unidata-nexrad-level2/2023/05/12/KIND/"
+        ],
+        "start_utc": "2023-05-12T04:00:00Z"
+      },
+      "dry_run": false,
+      "local_paths": [
+        "data/aerotrack/raw/kind_20230512_0400_candidate/KIND20230512_040517_V06",
+        "data/aerotrack/raw/kind_20230512_0400_candidate/KIND20230512_041230_V06"
+      ],
+      "prefix": "2023/05/12/KIND/",
+      "selected_keys": [
+        "2023/05/12/KIND/KIND20230512_040517_V06",
+        "2023/05/12/KIND/KIND20230512_041230_V06"
+      ],
+      "source_urls": [
+        "https://unidata-nexrad-level2.s3.amazonaws.com/2023/05/12/KIND/KIND20230512_040517_V06",
+        "https://unidata-nexrad-level2.s3.amazonaws.com/2023/05/12/KIND/KIND20230512_041230_V06"
+      ]
+    },
+    {
+      "bucket": "unidata-nexrad-level2",
+      "case": {
+        "case_id": "kind_20230115_1800_candidate",
+        "category": "midwest_winter_daytime_h0_control_candidate",
+        "end_utc": "2023-01-15T18:30:00Z",
+        "label_policy": "unlabeled_public_level2",
+        "local_paths": [],
+        "notes": "Same-radar winter daytime control candidate for KIND.",
+        "site_id": "KIND",
+        "source_uris": [
+          "s3://unidata-nexrad-level2/2023/01/15/KIND/"
+        ],
+        "start_utc": "2023-01-15T18:00:00Z"
+      },
+      "dry_run": false,
+      "local_paths": [
+        "data/aerotrack/raw/kind_20230115_1800_candidate/KIND20230115_180700_V06",
+        "data/aerotrack/raw/kind_20230115_1800_candidate/KIND20230115_181354_V06"
+      ],
+      "prefix": "2023/01/15/KIND/",
+      "selected_keys": [
+        "2023/01/15/KIND/KIND20230115_180700_V06",
+        "2023/01/15/KIND/KIND20230115_181354_V06"
+      ],
+      "source_urls": [
+        "https://unidata-nexrad-level2.s3.amazonaws.com/2023/01/15/KIND/KIND20230115_180700_V06",
+        "https://unidata-nexrad-level2.s3.amazonaws.com/2023/01/15/KIND/KIND20230115_181354_V06"
+      ]
+    },
+    {
+      "bucket": "unidata-nexrad-level2",
+      "case": {
+        "case_id": "kdvn_20230512_0300_candidate",
+        "category": "upper_midwest_spring_migration_candidate",
+        "end_utc": "2023-05-12T03:30:00Z",
+        "label_policy": "unlabeled_public_level2",
+        "local_paths": [],
+        "notes": "Spring night candidate for expansion diagnostics; not externally validated.",
+        "site_id": "KDVN",
+        "source_uris": [
+          "s3://unidata-nexrad-level2/2023/05/12/KDVN/"
+        ],
+        "start_utc": "2023-05-12T03:00:00Z"
+      },
+      "dry_run": false,
+      "local_paths": [
+        "data/aerotrack/raw/kdvn_20230512_0300_candidate/KDVN20230512_030357_V06",
+        "data/aerotrack/raw/kdvn_20230512_0300_candidate/KDVN20230512_030909_V06"
+      ],
+      "prefix": "2023/05/12/KDVN/",
+      "selected_keys": [
+        "2023/05/12/KDVN/KDVN20230512_030357_V06",
+        "2023/05/12/KDVN/KDVN20230512_030909_V06"
+      ],
+      "source_urls": [
+        "https://unidata-nexrad-level2.s3.amazonaws.com/2023/05/12/KDVN/KDVN20230512_030357_V06",
+        "https://unidata-nexrad-level2.s3.amazonaws.com/2023/05/12/KDVN/KDVN20230512_030909_V06"
+      ]
+    },
+    {
+      "bucket": "unidata-nexrad-level2",
+      "case": {
+        "case_id": "kdvn_20230115_1800_candidate",
+        "category": "upper_midwest_winter_daytime_h0_control_candidate",
+        "end_utc": "2023-01-15T18:30:00Z",
+        "label_policy": "unlabeled_public_level2",
+        "local_paths": [],
+        "notes": "Same-radar winter daytime control candidate for KDVN.",
+        "site_id": "KDVN",
+        "source_uris": [
+          "s3://unidata-nexrad-level2/2023/01/15/KDVN/"
+        ],
+        "start_utc": "2023-01-15T18:00:00Z"
+      },
+      "dry_run": false,
+      "local_paths": [
+        "data/aerotrack/raw/kdvn_20230115_1800_candidate/KDVN20230115_180354_V06",
+        "data/aerotrack/raw/kdvn_20230115_1800_candidate/KDVN20230115_181215_V06"
+      ],
+      "prefix": "2023/01/15/KDVN/",
+      "selected_keys": [
+        "2023/01/15/KDVN/KDVN20230115_180354_V06",
+        "2023/01/15/KDVN/KDVN20230115_181215_V06"
+      ],
+      "source_urls": [
+        "https://unidata-nexrad-level2.s3.amazonaws.com/2023/01/15/KDVN/KDVN20230115_180354_V06",
+        "https://unidata-nexrad-level2.s3.amazonaws.com/2023/01/15/KDVN/KDVN20230115_181215_V06"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,649 @@
+\documentclass{article}
+
+% Official NeurIPS 2026 Evaluations & Datasets style.
+\PassOptionsToPackage{numbers,sort&compress}{natbib}
+\usepackage[eandd]{neurips_2026}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{xcolor}
+
+\newcommand{\hardcases}{\textsc{AeroTrack HardCases}}
+\newcommand{\layerone}{Layer 1}
+\newcommand{\rvfm}{RVFM}
+
+\title{\hardcases: A Stress Benchmark for Low-SNR Biological Weather-Radar Inference}
+\author{Anonymous Authors}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Weather radar networks provide a unique opportunity to observe biological movement in the atmosphere, but radar-derived biological products require stress tests that jointly evaluate weak-signal recovery and false-positive resistance.
+Existing workflows can extract biological profiles and migration products, yet difficult cases remain: low-SNR bioscatter, intermittent observations, precipitation contamination, clutter and anomalous propagation, insect ambiguity, and near-threshold negatives.
+We introduce \hardcases{} v0.1, a method-agnostic stress benchmark for biological weather-radar inference.
+\hardcases{} uses NEXRAD-derived radar-video shards, real H0 control cases, synthetic-in-real low-SNR biological injections, boundary hard-negative mining, finite-sample event-threshold policies, and event-level scorers.
+We further implement \layerone, a radar-native feature interface for NEXRAD Level-II clips, and evaluate fixed-threshold, naive-smoothing, raw-feature, and raw/RVFM event scorers.
+In the leakage-clean prototype gate, the selected raw/RVFM scorer produces zero alerts on 8 boundary-H0 cases and 10 held-out H0 cases while detecting 6/6 synthetic-injection H1 test cases at the configured 5\% event-FPR operating point; fixed-threshold and naive-smoothing baselines detect 0/6 H1 cases under the same event scorer.
+These results establish \hardcases{} v0.1 as a reproducible metrology artifact for controlled synthetic-in-real stress testing, not as ecological ground truth.
+The benchmark is intended to support falsifiable evaluation of future calibrated aerial-biosphere inference systems.
+\end{abstract}
+
+\section{Introduction}
+
+Weather radar networks already observe large-scale biological movement.
+NEXRAD Level-II data provide original-resolution reflectivity, mean radial velocity, spectrum width, and dual-polarization variables such as differential reflectivity, correlation coefficient, and differential phase, together with metadata needed to interpret radar scans \citep{roc_level2,ncei_nexrad}.
+These data have become an important substrate for radar aeroecology: bioRad/vol2bird extracts vertical profiles of biological density, speed, and direction, and BirdCast uses weather radar to produce public migration products \citep{dokter_biorad,birdcast}.
+
+Existing tools solve important first-order problems, but they do not eliminate the need for stress evaluation.
+The bioRad workflow is optimized around vertical profiles and explicitly recommends typical processing ranges of 5--35 km because radar geometry limits altitude resolution at longer ranges \citep{dokter_biorad}.
+MistNet demonstrates that radar-specific neural networks can separate precipitation from biology at scale \citep{lin_mistnet_2019}, but a separate question remains: when weak biological signal is intermittent, mixed with artifacts, or near alert thresholds, can temporal or representation-based methods recover true signal without increasing false positives?
+
+This is a metrology problem.
+A temporal model can improve apparent continuity simply by smoothing, but smoothing can also hallucinate biological persistence through precipitation, clutter, anomalous propagation, or after an event has ended.
+A useful benchmark must therefore test weak-signal recovery and false-positive resistance together, at fixed operating points.
+
+We release \hardcases{} v0.1, a scoped stress benchmark for biological weather-radar inference.
+It is a diagnostic testbed for evaluating whether methods recover controlled synthetic-in-real bioscatter evidence while preserving false-positive resistance under hard but realistic H0 conditions.
+We also implement \layerone, a radar-native representation interface and scoring substrate for NEXRAD Level-II radar-video clips.
+
+\paragraph{Contributions.}
+\begin{enumerate}
+    \item \textbf{A stress benchmark for biological weather-radar inference.}
+    We define \hardcases, a method-agnostic benchmark built from NEXRAD-derived radar-video shards, H0 controls, synthetic-in-real positives, boundary hard negatives, finite-sample threshold policies, and event-level scoring.
+    \item \textbf{A failure-mode taxonomy.}
+    \hardcases{} explicitly tests low-SNR recovery, false dropout risk, hard-negative resistance, synthetic-injection recovery, event-level fixed-FPR behavior, and whether a temporal method is merely smoothing.
+    \item \textbf{A radar-native \layerone{} representation interface.}
+    We implement a reusable feature export and event-scoring substrate for NEXRAD Level-II clips, intended to support downstream calibrated observation modeling.
+    \item \textbf{A prototype gate result.}
+    After removing cross-split derived background-window cases, a raw/RVFM scorer using \texttt{large\_component\_mass\_top3} passes the current prototype boundary-H0 gate with zero boundary alerts, zero held-out H0 alerts, and 6/6 synthetic-injection H1 detections at the configured 5\% event-FPR operating point.
+    \item \textbf{Artifact and reproducibility package.}
+    We provide versioned configs, scorer definitions, finite-sample threshold policies, artifact documentation, checksums, and a reproducible closeout command for the v0.1 benchmark gate.
+\end{enumerate}
+
+\section{Background and Related Work}
+
+\paragraph{Radar aeroecology.}
+Radar aeroecology uses operational weather radar to infer biological movement in the atmosphere.
+The bioRad package and vol2bird algorithm provide a standard workflow for extracting vertical profiles of biological speed, direction, and density from polar-volume radar data.
+bioRad supports NEXRAD Level-II and notes that spatial variation is averaged into profiles; it recommends a 5--35 km processing range for most vertical-profile analyses because beam width limits altitude resolution at longer ranges \citep{dokter_biorad}.
+
+\paragraph{NEXRAD Level-II as a data substrate.}
+NEXRAD Level-II data contain the base radar moments reflectivity, mean radial velocity, and spectrum width, along with dual-polarization variables including differential reflectivity, correlation coefficient, and differential phase.
+The data also include status metadata such as antenna position, Nyquist velocity, and operational mode, which are necessary for interpretation \citep{roc_level2}.
+This makes NEXRAD a rich but physically constrained sensor: models must account for scan mode, range, beam geometry, missingness, and weather contamination.
+
+\paragraph{Existing ML for precipitation/biology separation.}
+MistNet showed that convolutional radar models can substantially improve precipitation/biology segmentation in WSR-88D data \citep{lin_mistnet_2019}.
+This motivates radar-native ML, but also clarifies the scope of our work: \hardcases{} is not primarily a precipitation/biology segmentation benchmark.
+It targets temporal reliability and false-positive resistance under low-SNR, mixed, and near-threshold conditions.
+
+\paragraph{Bird/insect ambiguity.}
+Discriminating broad biological classes remains difficult.
+For example, Nussbaumer et al. use airspeed and radial-velocity standard deviation in a Gaussian mixture model to estimate bird/insect proportions, emphasizing that insect contamination remains a problem even after weather/biology separation \citep{nussbaumer2021gmm}.
+\hardcases{} does not claim species-level or reliable taxonomic inference; it treats broad biological uncertainty as a benchmark design constraint.
+
+\paragraph{Diagnostic benchmark design.}
+\hardcases{} follows the diagnostic-benchmark view that evaluation artifacts should concentrate the failure modes that determine whether a method can be trusted.
+Rather than representing the average radar clip, v0.1 stresses a narrow operating question: can an event scorer recover low-SNR synthetic-in-real positives while maintaining strict false-alert resistance on boundary and held-out H0 controls?
+This makes the benchmark intentionally small, hard, and operating-point driven.
+
+\section{Problem Formulation}
+
+\subsection{Radar Clips}
+
+Let a radar clip be
+\begin{equation}
+    X = \{X_t\}_{t=1}^{T}, \qquad X_t \in \mathbb{R}^{S \times A \times R \times C},
+\end{equation}
+where $T$ is the number of radar volumes, $S$ the number of elevation sweeps, $A$ the number of azimuth bins, $R$ the number of range bins, and $C$ the radar channel count.
+The channel set can include
+\begin{equation}
+    C = \{Z, V_r, W, ZDR, \rho_{HV}, \Phi_{DP}, M_{\mathrm{valid}}, \ldots\},
+\end{equation}
+where $Z$ is reflectivity, $V_r$ is radial velocity, $W$ is spectrum width, $ZDR$ is differential reflectivity, $\rho_{HV}$ is correlation coefficient, $\Phi_{DP}$ is differential phase, and $M_{\mathrm{valid}}$ denotes valid-data masks.
+
+\subsection{Event-Level Inference}
+
+A method $f_\theta$ maps a radar clip to gate-level and event-level outputs:
+\begin{equation}
+    f_\theta(X) \rightarrow \left(p_{\mathrm{bio}}(g), s_{\mathrm{event}}, \widehat{E}\right),
+\end{equation}
+where $p_{\mathrm{bio}}(g)$ is a gate- or patch-level biological score, $s_{\mathrm{event}}$ is an event-level score, and $\widehat{E}$ is a predicted event set.
+The current prototype focuses on $s_{\mathrm{event}}$ because the benchmark gate is designed around event alerts rather than dense ecological maps.
+
+\subsection{Operating Point}
+
+For threshold $\tau$, event-level false-alert and detection rates are
+\begin{equation}
+    \widehat{P}_{fa,event}(\tau)
+    =
+    \frac{1}{N_{H0}}
+    \sum_{i \in H0}
+    \mathbf{1}[s_i > \tau],
+\end{equation}
+and
+\begin{equation}
+    \widehat{P}_{d,event}(\tau)
+    =
+    \frac{1}{N_{H1}}
+    \sum_{i \in H1}
+    \mathbf{1}[s_i > \tau].
+\end{equation}
+The operating threshold is selected from calibration H0 cases and then frozen:
+\begin{equation}
+    \tau_{\alpha} = Q_{1-\alpha}\left(\{s_i : i \in H0_{\mathrm{cal}}\}\right),
+\end{equation}
+where $\alpha=0.05$ for the current prototype gate.
+
+\subsection{Boundary-H0 Gate}
+
+Boundary H0 cases are negative cases selected to lie near an alert threshold under baseline or candidate scores.
+They are not random easy negatives; they are hard negatives intended to expose false-positive sensitivity.
+A method that detects positives but fires on boundary H0 cases fails the gate.
+
+\subsection{Finite-Sample Sparse-Support Policy}
+
+The current prototype contains small H0 and H1 sets, so we do not interpret the configured 5\% event-FPR as a precise population estimate.
+Instead, we use a finite-sample sparse-support threshold policy and report realized alert counts.
+If calibration H0 support is too sparse to produce a meaningful nonzero threshold, the threshold is guarded by validation-H0 support.
+The method must then pass a boundary-H0 gate and held-out-H0 gate with zero alerts.
+This makes the prototype a method plausibility gate rather than a final ecological performance estimate.
+Throughout the benchmark, event alerts use the strict decision rule $s_{\mathrm{event}} > \tau$.
+
+\section{\hardcases{} Benchmark}
+
+\subsection{Design Goals}
+
+\hardcases{} is designed to avoid three failure modes in benchmark construction:
+(1) easy positives that every method detects,
+(2) easy negatives that do not stress false-positive resistance, and
+(3) synthetic toy examples detached from radar backgrounds.
+The prototype therefore combines NEXRAD-derived radar-video shards, real H0 controls, synthetic low-SNR injection on real H0 backgrounds, hard-negative background mining, and event-level scoring at fixed operating points.
+
+\subsection{Case Taxonomy}
+
+Table~\ref{tab:taxonomy} distinguishes the implemented prototype subset from the intended full benchmark.
+
+\begin{table}[h]
+\centering
+\caption{HardCases taxonomy. The current paper reports the implemented prototype subset; several ecologically important case classes remain planned for a full frozen benchmark.}
+\label{tab:taxonomy}
+\small
+\begin{tabular}{@{}p{0.25\linewidth}p{0.38\linewidth}p{0.14\linewidth}p{0.12\linewidth}@{}}
+\toprule
+Case type & Role & Prototype & Full target \\
+\midrule
+Synthetic-injection H1 & Known positive truth on real H0 background & yes & yes \\
+H0 clear controls & False-alert calibration & yes & yes \\
+H0 precipitation controls & Weather false-positive stress & yes & yes \\
+H0 clutter/AP controls & Artifact false-positive stress & yes & yes \\
+Boundary H0 controls & Near-threshold hard negatives & yes & yes \\
+Weak real migration & Real low-SNR biological signal & not yet validated & planned \\
+Mixed precipitation/bio & Weather contamination and masking & not yet validated & planned \\
+Insect-rich daytime & Bird/insect ambiguity & not yet validated & planned \\
+Expert-reviewed hard cases & Ecological validity & not yet & planned \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Synthetic-in-Real Positives}
+
+To obtain known positive truth without leaving the radar-data regime, we construct synthetic-injection H1 cases by adding low-SNR biological-like components to real H0 radar backgrounds.
+This preserves real radar missingness, noise, clutter structure, and background reflectivity while giving known event timing and location.
+Synthetic-injection positives are not treated as ecological ground truth; they are controlled stress cases for measuring whether a method can recover weak event evidence without triggering on the original H0 background.
+
+In linear reflectivity space, an injected case can be written as
+\begin{equation}
+    Z' = Z_{\mathrm{bg}} + Z_{\mathrm{inj}},
+\end{equation}
+where $Z_{\mathrm{bg}}$ is the real H0 background and $Z_{\mathrm{inj}}$ is the injected biological-like field.
+If velocity mixing is enabled, a first-order moment-domain approximation is
+\begin{equation}
+    V' =
+    \frac{Z_{\mathrm{bg}} V_{\mathrm{bg}} + Z_{\mathrm{inj}} V_{\mathrm{inj}}}
+    {Z_{\mathrm{bg}} + Z_{\mathrm{inj}} + \epsilon}.
+\end{equation}
+The implemented event-scale injector supports localized plumes, diffuse layers, and broad-front morphologies.
+It samples a biological-like linear-reflectivity field over a full event footprint, adds it to the real H0 background in linear reflectivity, mixes radial velocity by reflectivity contribution, mixes spectrum width by the corresponding second-moment approximation, and nudges $\rho_{HV}$ and differential reflectivity toward conservative biological-like values inside the injected footprint.
+The returned truth mask covers the full injected event footprint rather than only a centerline.
+
+\subsection{Hard-Negative Mining}
+
+Random H0 backgrounds are often too easy: threshold and smoothing methods can avoid alerts simply because the background has little event-like structure.
+We therefore include boundary H0 cases selected to be close to the alert threshold under one or more candidate scorers.
+Passing this gate requires preserving false-positive resistance where threshold methods are most vulnerable.
+
+\subsection{Event Scorers}
+
+The current prototype includes event scorers derived from connected components over radar-video patch scores.
+For a component $c$, let $q_1(c),q_2(c),q_3(c)$ denote the three largest patch scores in that component and $|c|$ its patch count.
+The component mass used by the selected scorer is
+\begin{equation}
+    m(c) =
+    \left(\frac{q_1(c)+q_2(c)+q_3(c)}{3}\right)
+    \log(1 + |c|).
+\end{equation}
+The selected event score is the largest such mass among large connected components:
+\begin{equation}
+    s_{\mathrm{event}}(X)
+    =
+    \max_{c \in \mathcal{C}_{\mathrm{large}}(X)} m(c).
+\end{equation}
+In implementation this scorer is named \texttt{large\_component\_mass\_top3}.
+Large-component scorers require at least 100 active patches and four time-patch indices; ordinary component scorers use a two-patch, two-time-patch minimum.
+
+\section{\layerone: Radar-Native Representation and Scoring Substrate}
+
+\subsection{Purpose}
+
+\layerone{} is not a final ecological estimator.
+It is a radar-native representation and export layer for NEXRAD Level-II clips.
+It tensorizes native polar radar volumes, exports raw and learned feature bundles, and supports event-level transfer scoring on \hardcases.
+Its purpose is to provide a reusable substrate for downstream observation modeling and temporal inference.
+
+\subsection{Input Representation}
+
+The prototype tensorizes radar clips into native polar tensors:
+\begin{equation}
+    X \in \mathbb{R}^{T \times S \times A \times R \times C}.
+\end{equation}
+The current shard representation uses normalized radar-moment channels and auxiliary/context channels including range, azimuth, elevation, beam-height proxy, local time, and Nyquist velocity.
+This preserves radar sampling geometry and avoids treating all gates as equivalent.
+
+\subsection{Feature Sets}
+
+\begin{table}[h]
+\centering
+\caption{Layer 1 feature sets. The selected current target uses concatenated raw and RVFM features.}
+\label{tab:features}
+\begin{tabular}{lll}
+\toprule
+Feature set & Description & Used in current result \\
+\midrule
+\texttt{raw} & raw radar-derived summary features & baseline/sweep \\
+\texttt{rvfm} & learned radar-video features & yes \\
+\texttt{raw\_rvfm} & concatenated raw + RVFM features & selected target \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Export Interface}
+
+\layerone{} exports feature bundles through a stable interface.
+The current implementation provides raw features, RVFM features, concatenated raw/RVFM features, case metadata, and feature names.
+The export interface is decoupled from event scoring so that future HardCases evaluations can score arbitrary methods and feature sets.
+
+\subsection{Current Closeout Configuration}
+
+The current closeout configuration is versioned as \texttt{layer1\_v0\_baseline\_20260427.json}.
+The selected event target is shown in Table~\ref{tab:closeout_config}.
+
+\begin{table}[h]
+\centering
+\caption{Selected Layer 1 prototype target.}
+\label{tab:closeout_config}
+\begin{tabular}{ll}
+\toprule
+Field & Value \\
+\midrule
+feature set & \texttt{raw\_rvfm} \\
+event scorer & \texttt{large\_component\_mass\_top3} \\
+target event-FPR & 0.05 \\
+threshold policy & \texttt{finite\_sample\_conservative} \\
+event threshold & 4.781752 \\
+boundary H0 alerts & 0 / 8 \\
+held-out H0 alerts & 0 / 10 \\
+synthetic-injection H1 detections & 6 / 6 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Experiments and Prototype Results}
+
+\subsection{Experimental Questions}
+
+The prototype asks five engineering and evaluation questions:
+\begin{enumerate}
+    \item Does the implemented HardCases prototype support fixed operating-point event scoring?
+    \item Does the selected raw/RVFM scorer pass the boundary-H0 gate?
+    \item Does the scorer detect current synthetic-injection H1 cases?
+    \item Does the scorer avoid alerts on held-out H0 controls?
+    \item Does the current implementation establish a usable \layerone{} substrate for future observation modeling?
+\end{enumerate}
+
+\subsection{Prototype Manifest Summary}
+
+The leakage-clean selected event-score table contains 161 unique cases across 18 radars after removing 63 cross-split derived background-window cases identified by the audit.
+The training split contains 131 H0 cases and 4 synthetic-injection H1 cases; validation contains 8 H0 and 2 H1; test contains 10 H0 and 6 H1.
+The background-mining manifest contains 183 H0 train windows across 18 source cases and 12 radars, including 180 full-length windows and 3 short padded windows.
+We distinguish three related artifacts to avoid count ambiguity: the background-mining manifest used to discover candidate H0 windows, the full prototype taxonomy manifest used for artifact bookkeeping, and the leakage-clean selected score table used for the main result.
+Counts differ because candidate windows can be mined, filtered, and removed during leakage audit before entering the selected event-score table.
+
+\begin{table}[h]
+\centering
+\caption{Prototype artifact counts refer to different evaluation stages. Table~\ref{tab:results} reports the leakage-clean selected score table.}
+\label{tab:artifact_counts}
+\scriptsize
+\begin{tabular}{@{}p{0.25\linewidth}p{0.27\linewidth}p{0.18\linewidth}p{0.18\linewidth}@{}}
+\toprule
+Artifact & Purpose & Count & Used for main result \\
+\midrule
+background-mining manifest & candidate H0 mining & 183 H0 windows & no \\
+taxonomy manifest & artifact inventory & 212 H0-type, 12 H1 & partially \\
+selected score table & operating-point gate & 161 cases & yes \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Current prototype case counts for the selected scorer.}
+\label{tab:counts}
+\begin{tabular}{llrr}
+\toprule
+Split & Label/class group & Cases & Alerts \\
+\midrule
+train & H0 & 131 & 0 \\
+train & H1 synthetic-injection & 4 & 4 \\
+validation & H0 & 8 & 0 \\
+validation & H1 synthetic-injection & 2 & 2 \\
+test & H0 & 10 & 0 \\
+test & H1 synthetic-injection & 6 & 6 \\
+boundary gate & H0 boundary & 8 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Current Result}
+
+The selected closeout configuration used \texttt{feature\_set=raw\_rvfm}, \texttt{event\_scorer=large\_component\_mass\_top3}, \texttt{target\_fpr=0.05}, and \texttt{threshold\_policy=finite\_sample\_conservative}.
+On the current prototype test set, this configuration produced 0/8 boundary-H0 alerts, 0/10 held-out H0 alerts, and 6/6 synthetic-injection H1 detections.
+The realized held-out H0 event-FPR was therefore 0.0 on the current small test set.
+
+Under the rule-of-three approximation, zero false alerts over 10 held-out H0 cases gives an approximate 95\% upper bound of $3/10=0.30$ on the event false-positive probability.
+Similarly, zero boundary alerts over 8 boundary H0 cases gives an approximate upper bound of $3/8=0.375$.
+For 6/6 positive detections, the exact two-sided Clopper--Pearson 95\% interval for detection probability is approximately $[0.54,1.00]$.
+These intervals are wide.
+The key result is therefore not population-level performance, but successful integration of the benchmark, boundary-H0 gate, finite-sample threshold policy, \layerone{} feature export, and event-level scoring pipeline.
+
+\begin{table}[h]
+\centering
+\caption{Current prototype gate result at the 5\% configured event-FPR operating point using \texttt{large\_component\_mass\_top3}. Proxy rows operate on cached tensor shards; direct Level-II rows rerun fixed-threshold and naive-smoothing baselines from Level-II files.}
+\label{tab:results}
+\scriptsize
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Method & Policy & Train & Val & Boundary & Test H0 & Test H1 \\
+\midrule
+threshold proxy & train quantile & 5/131 & 0/8 & 0/8 & 0/10 & 0/6 \\
+smoother proxy & train quantile & 6/131 & 0/8 & 0/8 & 0/10 & 0/6 \\
+L2 threshold & conservative & 0/131 & 0/8 & 0/8 & 0/10 & 0/6 \\
+L2 smoother & conservative & 0/131 & 0/8 & 0/8 & 0/10 & 0/6 \\
+raw scorer & train quantile & 6/131 & 1/8 & 2/8 & 3/10 & 1/6 \\
+raw/RVFM selected & conservative & 0/131 & 0/8 & 0/8 & 0/10 & 6/6 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent The boundary-H0 counts in Table~\ref{tab:results} are, in row order, 0/8, 0/8, 0/8, 0/8, 2/8, and 0/8.
+The raw feature scorer fails the boundary-H0 gate, while the selected raw/RVFM scorer does not.
+
+The selected scorer's held-out H0 result is not concentrated in a single easy-negative type: it produced 0/7 alerts on test H0 clear cases, 0/2 on test H0 precipitation cases, and 0/1 on the test H0 clutter/AP case.
+Across all leakage-clean H0 rows for the selected scorer, it produced 0/103 alerts on H0 clear, 0/30 on H0 precipitation, and 0/16 on H0 clutter/AP cases.
+As a source-control injection ablation, each synthetic-injection case was compared with the score for its source H0 background where available; for the six test synthetic cases, all six injected cases alerted, all six source/background cases remained non-alerting, and the median injected-minus-source event-score delta was 6.16.
+We also ran a moment-channel injection ablation by rebuilding synthetic H1 shards as reflectivity-only, reflectivity+velocity, and full-current variants, then retraining the same lightweight event heads.
+For the selected raw/RVFM feature set, test-H1 detections were 4/6 for reflectivity-only, 6/6 for reflectivity+velocity, and 6/6 for full-current injections; fixed-threshold and naive-smoother tensor proxies remained 0/6 in all three variants.
+This suggests that the selected scorer is not solely exploiting synthetic polarimetric artifacts, although the ablation remains synthetic-in-real rather than ecological validation.
+
+We also include a contextual real-data sanity set of eight pre-existing strong-H1 candidate windows across five NEXRAD radars.
+These cases were seeded in the earlier v0-lite artifact and are not used for threshold calibration, the synthetic-H1 detection claim, or ecological validity claims.
+Under a deliberately simple legacy grid-mass sanity rule requiring at least 50 finite cells with $p_{\text{bio}}>0.5$, all four legacy outputs alerted on 8/8 cases; the median number of cells above threshold was 4,601.5 and the minimum was 2,117.
+This result checks that obvious strong biological-candidate windows produce broad biological mass in the legacy outputs, while leaving real weak-H1 validation to a future expert-reviewed benchmark expansion.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/threshold_distribution.png}
+\caption{Selected raw/RVFM event-score distribution under the leakage-clean finite-sample threshold policy. Boundary H0 cases are close to the event threshold but remain non-alerting under the strict $s>\tau$ decision rule.}
+\label{fig:threshold_distribution}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/method_gate_comparison.png}
+\caption{Prototype gate comparison. Tensor-shard and direct Level-II fixed-threshold/naive-smoothing baselines maintain zero held-out H0 alerts but do not detect the current synthetic-injection positives under the selected large-component event scorer.}
+\label{fig:method_gate}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.48\linewidth]{figures/manifest_counts.png}
+\includegraphics[width=0.48\linewidth]{figures/component_scoring_example.png}
+\caption{Left: current prototype case counts by split and class. Right: example patch-score map and largest thresholded component for a near-gate synthetic-injection case.}
+\label{fig:counts_components}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.48\linewidth]{figures/case_panel_01.png}
+\includegraphics[width=0.48\linewidth]{figures/case_panel_03.png}
+\caption{Example stress-case panels from the boundary-case exporter. These panels visualize H0 controls, boundary hard negatives, and synthetic-in-real positives; they are not human-adjudicated ecological truth.}
+\label{fig:case_panels}
+\end{figure}
+
+\subsection{Failure Analysis}
+
+The current prototype is intentionally not sufficient to establish ecological validity.
+It does not yet include a frozen 72-case v0 manifest with expert-reviewed weak migration, mixed precipitation/bioscatter, insect-rich daytime cases, or fully reviewed clutter/anomalous-propagation controls.
+We therefore treat the current result as a closeout gate for the benchmark and \layerone{} interface rather than as a claim about broad deployment.
+
+\subsection{Compute and Storage}
+
+The closeout and representation comparisons in Table~\ref{tab:results} operate primarily on a cached tensor-shard artifact, while the direct Level-II fixed-threshold and naive-smoothing rows rerun the moment baselines from Level-II files.
+The selected prototype shard root is 1.4 GB expanded on disk and 916 MB as a compressed release asset; the paper closeout release asset is 127 MB compressed and expands to 1.4 GB including score-table artifacts; the direct Level-II baseline output subdirectory is 81 MB; and the selected RVFM checkpoint/run directory is 134 MB.
+The selected RVFM checkpoint was produced on a single CUDA workstation; the run telemetry records CUDA execution and a 1,500-step configured training budget, with the selected checkpoint taken from the logged prototype run.
+The direct Level-II baseline run completed in 5,034 seconds on the same workstation with zero per-case failures.
+
+\section{Discussion}
+
+Radar aeroecology needs metrology before observatory-scale modeling.
+Weather radar can observe aerial biological movement, but downstream ecological claims depend on reliability under hard cases: weak signal, discontinuity, precipitation contamination, clutter, insect ambiguity, and threshold-adjacent negatives.
+\hardcases{} formalizes these failure modes as an evaluation problem.
+
+The benchmark is method-agnostic.
+A method can only succeed by improving positive recovery while maintaining negative resistance at fixed operating points.
+This prevents the common failure mode in which temporal models appear better by smoothing over gaps but actually increase false positives in hard negatives.
+
+The long-term AeroTrack goal is a calibrated observatory of the aerial biosphere.
+\hardcases{} and \layerone{} are prerequisites, not the observatory itself.
+\hardcases{} defines what future temporal and state-estimation layers must pass before ecological or operational claims are credible.
+
+\section{Limitations}
+\label{sec:limitations}
+
+\paragraph{Prototype scale.}
+The current benchmark prototype is not yet a publication-grade frozen dataset.
+It does not yet contain the full planned 72-case v0 manifest with independent expert review.
+
+\paragraph{Synthetic positives.}
+Current positive detections are measured on synthetic-injection H1 cases.
+Synthetic-in-real injection preserves real H0 backgrounds but is not a substitute for real weak migration validation.
+
+\paragraph{Real-H1 sanity scope.}
+The artifact includes a contextual sanity summary for eight pre-existing strong-H1 candidate windows, but these cases are not expert-adjudicated ecological truth and are not included in the main Pd/FPR gate.
+
+\paragraph{Ecological validity.}
+The current results do not establish ecological validity across migration, insect, weather, and clutter regimes.
+
+\paragraph{No species inference.}
+The benchmark does not support species identification and should not be used to claim taxonomic inference beyond broad biological/unknown categories.
+
+\paragraph{Finite-sample uncertainty.}
+The prototype test set is small.
+Zero false alerts and six of six positive detections have wide confidence intervals and should be interpreted as engineering closeout evidence, not a final population estimate.
+
+\paragraph{No scaled foundation model claim.}
+\layerone{} is a prototype representation and scoring substrate.
+It is not yet a radar foundation model trained on millions of volumes.
+
+\paragraph{No replacement of existing tools.}
+The benchmark is complementary to bioRad, BirdCast, MistNet, and related radar-aeroecology workflows.
+
+\paragraph{Baseline scope.}
+The current fixed-threshold and naive-smoother comparisons include both tensor-shard proxy baselines and direct Level-II moment-domain reruns.
+They are still simple heuristic baselines rather than full operational aeroecology systems; a full benchmark release should additionally include bioRad/vol2bird, MistNet-like precipitation masking where legally and practically available, and scan-local learned baselines.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\appendix
+
+\section{Broader Impact}
+
+\hardcases{} uses public weather radar data and is designed for evaluation of biological signal inference.
+Potential positive impacts include more reliable ecological monitoring, better uncertainty reporting, and improved methods for conservation-relevant radar products.
+Potential risks include overinterpretation of radar-derived biological classes, inappropriate claims of species identification, or operational misuse of uncertain outputs.
+We mitigate these risks by explicitly disallowing species-level claims, reporting finite-sample uncertainty, including hard negatives, and framing the benchmark as metrology rather than ecological truth.
+
+\section{Existing Assets and Release Notes}
+
+The prototype uses public NEXRAD Level-II source files accessed through the \texttt{unidata-nexrad-level2} public bucket described in the AWS Open Data Registry \citep{aws_nexrad}.
+The loader stack uses xarray/xradar-style NEXRAD reading with Py-ART fallback; Py-ART is open-source radar software distributed under a BSD license \citep{helmus_pyart_2016}.
+The released artifact should include the repository license for new code, preserve attribution to NOAA/NEXRAD for source radar data, and document that the derived tensor shards and synthetic-in-real cases are benchmark artifacts rather than official NOAA products.
+The artifact note includes a validated Croissant metadata file with public repository and release-asset URLs; hosted large-archive checksums should be preserved with the release assets.
+
+\section{Reproducibility Statement}
+
+We provide a reproducible benchmark configuration, manifest-generation code, event scorers, threshold policies, and \layerone{} feature export interface.
+The current closeout configuration is specified by a versioned JSON config, and all reported results are produced by a single closeout command:
+\begin{verbatim}
+python scripts/rvfm_layer1_closeout.py \
+  --config configs/rvfm/layer1_v0_baseline_20260427.json
+\end{verbatim}
+The public repository and artifact documentation provide the commands, configs, and release-asset map needed to reproduce the prototype results.
+
+\section{Full Planned Benchmark Taxonomy}
+
+\begin{table}[h]
+\centering
+\caption{Planned 72-case full v0 taxonomy and current Prototype v0.1 status.}
+\label{tab:full_taxonomy}
+\begin{tabular}{lrrl}
+\toprule
+Case class & Full v0 target & Prototype count & Prototype status \\
+\midrule
+H1 real strong migration & 8 & 8 & contextual sanity only \\
+H1 real weak migration & 8 & 0 & planned \\
+H1 stressed real positives & 8 & 0 & planned \\
+H1 synthetic injected & 12 & 12 & implemented \\
+Mixed precipitation/bio & 6 & 0 & planned \\
+Daytime insect-rich & 6 & 0 & planned \\
+H0 clear & 10 & 142 & implemented/oversampled \\
+H0 precipitation & 6 & 42 & implemented/oversampled \\
+H0 clutter/AP & 4 & 28 & implemented/oversampled \\
+Ambiguous/uncertain & 8 & 0 & planned \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The prototype deliberately oversamples H0 controls and background-mined windows to stress false-positive behavior before adding expert-reviewed real biological positives.
+
+\section{Claims and Non-Claims}
+
+\begin{table}[h]
+\centering
+\caption{Claims and non-claims.}
+\label{tab:claims}
+\small
+\begin{tabular}{@{}p{0.24\linewidth}p{0.14\linewidth}p{0.55\linewidth}@{}}
+\toprule
+Claim type & Status & Wording \\
+\midrule
+HardCases v0.1 artifact exists & yes & Reproducible prototype with NEXRAD-derived shards and event gates \\
+Layer 1 interface exists & yes & Radar-native feature export and event-scoring substrate \\
+Current scorer passes leakage-clean prototype gate & yes, cautiously & 0 boundary alerts, 0 held-out H0 alerts, 6/6 synthetic H1 \\
+Publication-grade frozen benchmark & no & Prototype only \\
+Ecological validity across regimes & no & Not yet established \\
+Species/taxon identification & no & No species-level inference \\
+Scaled foundation model & no & Prototype, not millions-of-volumes pretraining \\
+Replacement for bioRad/BirdCast/MistNet & no & Complementary stress benchmark \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Manifest Schema}
+
+Prototype manifests use one row per case or derived window.
+The fields used by the current scoring pipeline are:
+\begin{verbatim}
+case_id, benchmark_version, radar_id, start_time_utc, end_time_utc,
+duration_minutes, split, case_class, top_level_label, label_policy,
+label_confidence, expected_signal_type, weather_risk, insect_risk,
+clutter_risk, beam_geometry_risk, stressor_type, truth_source,
+usable_for_calibration, usable_for_detection_metrics,
+usable_for_density_metrics, usable_for_velocity_metrics, notes
+\end{verbatim}
+The background-mining manifest adds source-window fields such as \texttt{derived\_from\_case\_id}, \texttt{source\_case\_id}, \texttt{source\_window\_index}, \texttt{source\_window\_file\_count}, and \texttt{source\_window\_is\_short}.
+
+\section{Event Scorer Definitions}
+
+The current implementation computes patch-level scores, calibrates patch thresholds on train H0 patches, and aggregates patches into event scores.
+Connected components use a 4-neighborhood in azimuth/range at the same time and allow one-patch azimuth/range motion between adjacent time patches.
+The implemented scorer families are:
+\begin{itemize}
+    \item component scorers: \texttt{component\_top3\_mean}, \texttt{component\_mass\_top3}, and \texttt{component\_excess\_mass};
+    \item large-component versions of the same scorers with at least 100 patches and four time-patch indices;
+    \item background-normalized large-component scorers subtracting case or non-component quantiles;
+    \item global top-score summaries such as \texttt{top5\_mean} and \texttt{top1pct\_mean};
+    \item diagnostic \texttt{source\_delta\_*} scorers that subtract matched source-control scores and are not treated as deployable methods.
+\end{itemize}
+
+\section{Finite-Sample Threshold Policy}
+
+For each method and scorer, thresholds are chosen from train H0 event scores.
+The default threshold is the train-H0 quantile allowing at most $\lfloor \alpha n_{H0}\rfloor$ train false alerts.
+When train H0 scores have sparse nonzero support and the raw threshold collapses to zero, the policy uses the maximum validation-H0 score as a guard:
+\begin{verbatim}
+raw = train_h0_quantile(train_h0_scores, target_fpr)
+if scorer startswith "source_delta_":
+    policy = "source_delta_train_h0_quantile"
+    threshold = raw
+elif max(train_h0_scores) <= 0:
+    policy = "finite_sample_conservative"
+    threshold = max(raw, nextafter(max(validation_h0_scores), +inf))
+elif raw <= nextafter(0, +inf)
+     and positive_train_h0_count <= allowed_false
+     and max(validation_h0_scores) > 0:
+    policy = "finite_sample_sparse_support"
+    threshold = max(raw, nextafter(max(validation_h0_scores), +inf))
+else:
+    policy = "train_h0_quantile"
+    threshold = raw
+alert = event_score > threshold
+\end{verbatim}
+The selected leakage-clean raw/RVFM scorer uses \texttt{finite\_sample\_conservative} because train-H0 event support is zero for the selected large-component score and validation-H0 support provides the active guard.
+
+\section{Layer 1 Export Interface}
+
+\layerone{} exports a stable Python bundle:
+\begin{verbatim}
+RVFMLayer1FeatureBundle(
+    raw: np.ndarray,
+    rvfm: np.ndarray | None,
+    metadata: tuple[dict[str, Any], ...],
+    raw_feature_names: tuple[str, ...],
+    rvfm_feature_names: tuple[str, ...],
+)
+\end{verbatim}
+The bundle provides \texttt{raw\_rvfm}, \texttt{raw\_rvfm\_feature\_names}, and \texttt{case\_ids} properties.
+Downstream code obtains the bundle through \texttt{extract\_layer1\_feature\_bundle}, which tensorizes RVFM shards, optionally loads an RVFM checkpoint, and returns raw, learned, or concatenated features without coupling the feature export to any particular event scorer.
+
+\input{checklist_hardcases.tex}
+
+\end{document}

@@ -1,0 +1,8 @@
+feature_set,event_scorer,target_fpr,boundary_h0_case_count,boundary_h0_alert_count,boundary_h0_realized_fpr,max_event_score,event_threshold,event_threshold_policy
+fixed_threshold_proxy,large_component_mass_top3,0.05,8,0,0.0,0.0,5.938229871841017,train_h0_quantile
+naive_smoother_alpha065,large_component_mass_top3,0.05,8,0,0.0,0.0,6.070265054798966,train_h0_quantile
+level2_fixed_threshold,large_component_mass_top3,0.05,8,0,0.0,0.0,5e-324,finite_sample_conservative
+level2_naive_smoother_alpha065,large_component_mass_top3,0.05,8,0,0.0,0.0,5e-324,finite_sample_conservative
+raw,large_component_mass_top3,0.05,8,2,0.25,5.297311377967463,4.910483523285141,train_h0_quantile
+raw_rvfm,large_component_mass_top3,0.05,8,0,0.0,4.78175104069663,4.781751040696631,finite_sample_conservative
+rvfm,large_component_mass_top3,0.05,8,0,0.0,5.136317577461392,5.1363175774613925,finite_sample_conservative

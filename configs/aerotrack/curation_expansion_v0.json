@@ -1,0 +1,48 @@
+{
+  "curation_id": "aerotrack_curation_expansion_v0",
+  "description": "Expanded AeroTrack curation pairs for testing generalization beyond one KTLX pair. Target labels are diagnostic outputs unless expected_* policy fields are present.",
+  "label_policies": [
+    "positive_candidate",
+    "h0_control_candidate",
+    "mixed_review_required",
+    "exclude_for_now"
+  ],
+  "assessment_pairs": [
+    {
+      "target_case_id": "ktlx_20230425_0300_candidate",
+      "calibration_case_id": "ktlx_20230115_1800_candidate",
+      "expected_target_label_policy": "positive_candidate",
+      "expected_control_label_policy": "h0_control_candidate",
+      "target_split": "validation",
+      "control_split": "train",
+      "notes": "Known seed pair from prior diagnostics."
+    },
+    {
+      "target_case_id": "klot_20230512_0300_candidate",
+      "calibration_case_id": "klot_20230115_1800_candidate",
+      "target_split": "validation",
+      "control_split": "train",
+      "notes": "Expansion pair; diagnostics decide target label."
+    },
+    {
+      "target_case_id": "kind_20230512_0400_candidate",
+      "calibration_case_id": "kind_20230115_1800_candidate",
+      "target_split": "validation",
+      "control_split": "train",
+      "notes": "Expansion pair; diagnostics decide target label."
+    },
+    {
+      "target_case_id": "kdvn_20230512_0300_candidate",
+      "calibration_case_id": "kdvn_20230115_1800_candidate",
+      "target_split": "test",
+      "control_split": "train",
+      "notes": "Held-out expansion pair; diagnostics decide target label."
+    }
+  ],
+  "split_policy": {
+    "positive_candidate_default": "validation",
+    "h0_control_candidate_default": "train",
+    "mixed_review_required_default": "review",
+    "exclude_for_now_default": "review"
+  }
+}

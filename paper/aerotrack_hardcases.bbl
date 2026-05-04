@@ -1,0 +1,73 @@
+\begin{thebibliography}{8}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[{BirdCast}(2026)]{birdcast}
+{BirdCast}.
+\newblock {BirdCast: Bird Migration Forecasts in Real Time}, 2026.
+\newblock URL \url{https://birdcast.org/}.
+\newblock Accessed 2026-04-28.
+
+\bibitem[Dokter et~al.(2026)]{dokter_biorad}
+Adriaan~M. Dokter et~al.
+\newblock {Introduction to bioRad}, 2026.
+\newblock URL
+  \url{https://cran.r-project.org/web/packages/bioRad/vignettes/bioRad.html}.
+\newblock Accessed 2026-04-28.
+
+\bibitem[Helmus and Collis(2016)]{helmus_pyart_2016}
+Jonathan~J. Helmus and Scott~M. Collis.
+\newblock {The Python ARM Radar Toolkit (Py-ART), a Library for Working with
+  Weather Radar Data in the Python Programming Language}.
+\newblock \emph{Journal of Open Research Software}, 4\penalty0 (1):\penalty0
+  e25, 2016.
+\newblock \doi{10.5334/jors.119}.
+\newblock URL
+  \url{https://openresearchsoftware.metajnl.com/articles/10.5334/jors.119}.
+
+\bibitem[Lin et~al.(2019)Lin, Winner, Bernstein, Mittal, Dokter, Horton,
+  Nilsson, Van~Doren, Farnsworth, La~Sorte, Maji, and
+  Sheldon]{lin_mistnet_2019}
+T.~Lin, K.~Winner, G.~Bernstein, A.~Mittal, A.~M. Dokter, K.~G. Horton,
+  C.~Nilsson, B.~M. Van~Doren, A.~Farnsworth, F.~A. La~Sorte, S.~Maji, and
+  D.~Sheldon.
+\newblock {MistNet: Measuring Historical Bird Migration in the US Using
+  Archived Weather Radar Data and Convolutional Neural Networks}.
+\newblock \emph{Methods in Ecology and Evolution}, 10\penalty0 (11):\penalty0
+  1908--1922, 2019.
+\newblock \doi{10.1111/2041-210X.13280}.
+\newblock URL
+  \url{https://besjournals.onlinelibrary.wiley.com/doi/10.1111/2041-210X.13280}.
+
+\bibitem[{NOAA National Centers for Environmental
+  Information}(2026)]{ncei_nexrad}
+{NOAA National Centers for Environmental Information}.
+\newblock {Next Generation Weather Radar (NEXRAD)}, 2026.
+\newblock URL
+  \url{https://www.ncei.noaa.gov/products/radar/next-generation-weather-radar}.
+\newblock Accessed 2026-04-28.
+
+\bibitem[{NOAA Radar Operations Center}(2026)]{roc_level2}
+{NOAA Radar Operations Center}.
+\newblock {NWS WSR-88D Level II Data Types}, 2026.
+\newblock URL \url{https://www.roc.noaa.gov/level-two-data-types.php}.
+\newblock Accessed 2026-04-28.
+
+\bibitem[Nussbaumer et~al.(2021)]{nussbaumer2021gmm}
+Raphael Nussbaumer et~al.
+\newblock {A Gaussian Mixture Model to Separate Birds and Insects in
+  Single-Polarization Weather Radar Data}.
+\newblock \emph{Remote Sensing}, 13\penalty0 (10):\penalty0 1989, 2021.
+\newblock \doi{10.3390/rs13101989}.
+\newblock URL \url{https://www.mdpi.com/2072-4292/13/10/1989}.
+
+\bibitem[{Registry of Open Data on AWS}(2026)]{aws_nexrad}
+{Registry of Open Data on AWS}.
+\newblock {NEXRAD on AWS}, 2026.
+\newblock URL \url{https://registry.opendata.aws/noaa-nexrad/}.
+\newblock Accessed 2026-04-28.
+
+\end{thebibliography}

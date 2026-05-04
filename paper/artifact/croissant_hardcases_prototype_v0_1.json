@@ -1,0 +1,277 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "sc": "https://schema.org/",
+    "cr": "http://mlcommons.org/croissant/",
+    "rai": "http://mlcommons.org/croissant/RAI/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "equivalentProperty": "cr:equivalentProperty",
+    "examples": {
+      "@id": "cr:examples",
+      "@type": "@json"
+    },
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileObject": "cr:fileObject",
+    "fileProperty": "cr:fileProperty",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "samplingRate": "cr:samplingRate",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "aerotrack_hardcases_prototype_v0_1",
+  "alternateName": "AeroTrack HardCases Prototype v0.1",
+  "citation": "AeroTrack HardCases contributors. AeroTrack HardCases Prototype v0.1. 2026.",
+  "citeAs": "AeroTrack HardCases contributors. AeroTrack HardCases Prototype v0.1. 2026.",
+  "description": "A scoped stress-benchmark artifact for low-SNR biological weather-radar inference. The release contains NEXRAD-derived tensor shards, synthetic-in-real injection cases, H0 controls, boundary hard negatives, event-score outputs, scorer code, finite-sample threshold policies, and paper figures for the AeroTrack HardCases Prototype v0.1 gate.",
+  "version": "0.1",
+  "datePublished": "2026-05-03",
+  "url": "https://github.com/AnonymousAuthor-AeroTrack/aerotrack-hardcases",
+  "codeRepository": "https://github.com/AnonymousAuthor-AeroTrack/aerotrack-hardcases",
+  "license": [
+    "https://opensource.org/license/mit",
+    "https://creativecommons.org/licenses/by/4.0/"
+  ],
+  "creator": [
+    {
+      "@type": "sc:Organization",
+      "name": "AeroTrack HardCases contributors"
+    }
+  ],
+  "keywords": [
+    "weather radar",
+    "radar aeroecology",
+    "benchmark",
+    "NEXRAD",
+    "biological radar inference",
+    "event detection",
+    "hard negatives",
+    "synthetic-in-real injection"
+  ],
+  "isBasedOn": [
+    {
+      "@type": "sc:Dataset",
+      "name": "NEXRAD Level-II",
+      "url": "https://registry.opendata.aws/noaa-nexrad/"
+    }
+  ],
+  "measurementTechnique": [
+    "NEXRAD Level-II radar-volume tensorization",
+    "synthetic-in-real biological-like injection",
+    "boundary hard-negative mining",
+    "finite-sample event-threshold scoring"
+  ],
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "prototype_shards",
+      "name": "prototype_shards",
+      "description": "Cached NEXRAD-derived tensor shards used by the prototype closeout.",
+      "contentUrl": "https://github.com/AnonymousAuthor-AeroTrack/aerotrack-hardcases/releases/download/v0.1/aerotrack_hardcases_prototype_shards_v0_1.tar.gz",
+      "encodingFormat": "application/gzip",
+      "contentSize": "916MB",
+      "sha256": "854ada6054fdca6c4e440d4cf4fc16590ba4cd4ad297d017908f4b3eeb2538bf"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "paper_closeout_artifacts",
+      "name": "paper_closeout_artifacts",
+      "description": "Leakage-clean event scores, baseline outputs, manifest summaries, boundary-H0 baseline counts, injection moment ablation summaries, extra diagnostics, figures, and closeout reports.",
+      "contentUrl": "https://github.com/AnonymousAuthor-AeroTrack/aerotrack-hardcases/releases/download/v0.1/aerotrack_hardcases_closeout_artifacts_v0_1.tar.gz",
+      "encodingFormat": "application/gzip",
+      "contentSize": "127MB",
+      "sha256": "123c1654d4f0c3b87fdecece7548ef59f5079067c08d9019b4665bd06975993a"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "@id": "cases",
+      "name": "cases",
+      "description": "Leakage-clean prototype manifest rows. One row represents a benchmark case/window.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "name": "case_id",
+          "description": "Stable case identifier.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "paper_closeout_artifacts"
+            },
+            "extract": {
+              "column": "case_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "name": "split",
+          "description": "Train, validation, or test split.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "paper_closeout_artifacts"
+            },
+            "extract": {
+              "column": "split"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "name": "case_class",
+          "description": "Prototype case class, such as H0_CLEAR, H0_PRECIP, H0_CLUTTER_AP, or H1_SYNTH_INJECTED.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "paper_closeout_artifacts"
+            },
+            "extract": {
+              "column": "case_class"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "name": "radar_id",
+          "description": "NEXRAD radar identifier.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "paper_closeout_artifacts"
+            },
+            "extract": {
+              "column": "radar_id"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "event_scores",
+      "name": "event_scores",
+      "description": "Event-level scores, thresholds, and alert decisions for methods and baselines.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "name": "feature_set",
+          "description": "Feature or method family used for scoring.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "paper_closeout_artifacts"
+            },
+            "extract": {
+              "column": "feature_set"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "name": "event_scorer",
+          "description": "Event scorer name.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "paper_closeout_artifacts"
+            },
+            "extract": {
+              "column": "event_scorer"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "name": "event_score",
+          "description": "Continuous event score.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "paper_closeout_artifacts"
+            },
+            "extract": {
+              "column": "event_score"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "name": "event_alert",
+          "description": "Boolean alert after applying the frozen operating threshold.",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileObject": {
+              "@id": "paper_closeout_artifacts"
+            },
+            "extract": {
+              "column": "event_alert"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "extra_diagnostics",
+      "name": "extra_diagnostics",
+      "description": "H0-type breakdown, boundary-H0 method counts, source-control injection ablation, reflectivity-only / reflectivity+velocity / full-current injection moment ablation, real-H1 availability diagnostics for the main manifest, and contextual strong-H1 sanity summaries.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "name": "diagnostic",
+          "description": "Diagnostic table or summary name.",
+          "dataType": "sc:Text",
+          "value": "paper_extra_diagnostics"
+        }
+      ]
+    }
+  ],
+  "rai:dataCollection": "The prototype uses public NEXRAD-derived weather-radar volumes and generated synthetic-in-real stress cases. It does not include personal data or human-subject data.",
+  "rai:dataUseCases": [
+    "Stress-test event-level biological weather-radar inference under low-SNR synthetic positives and hard H0 controls.",
+    "Validate scorer, threshold-policy, leakage-audit, and Layer 1 feature-interface plumbing before scaling to expert-reviewed ecological cases."
+  ],
+  "rai:dataLimitations": [
+    "Synthetic positives are controlled stress cases, not ecological truth.",
+    "Prototype v0.1 is small and finite-sample; it is not a full frozen 72-case ecological benchmark.",
+    "The leakage-clean main manifest contains no expert-reviewed real H1 migration cases; the release includes a separate contextual strong-H1 sanity summary that is not used for main Pd/FPR claims.",
+    "Species-level inference is unsupported."
+  ],
+  "rai:dataBiases": [
+    "The prototype is shaped by selected NEXRAD radars, cached windows, synthetic injections, and hard-negative mining.",
+    "It does not represent all biological, meteorological, geographic, seasonal, or radar-quality regimes."
+  ],
+  "rai:personalSensitiveInformation": "None expected; source data are public weather-radar measurements.",
+  "rai:dataReleaseMaintenancePlan": "Version v0.1 is released as a reproducible prototype artifact. Future versions should add expert-reviewed real H1 cases, mixed-weather cases, broader radar coverage, and blind test splits while preserving v0.1 checksums."
+}

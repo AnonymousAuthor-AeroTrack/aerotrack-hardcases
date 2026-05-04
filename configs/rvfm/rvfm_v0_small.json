@@ -1,0 +1,68 @@
+{
+  "model": "RVFM-PolarMAE-Small",
+  "input": {
+    "T": 6,
+    "S": 1,
+    "A": 256,
+    "R": 256,
+    "data_channels": [
+      "reflectivity_dbz",
+      "velocity_sin",
+      "velocity_cos",
+      "spectrum_width_log",
+      "zdr_db",
+      "rhohv_logit",
+      "phidp_sin",
+      "phidp_cos",
+      "valid_mask"
+    ],
+    "aux_channels": [
+      "range_norm",
+      "range_log",
+      "azimuth_sin",
+      "azimuth_cos",
+      "elevation_sin",
+      "elevation_cos",
+      "beam_height_norm",
+      "local_time_sin",
+      "local_time_cos",
+      "nyquist_norm"
+    ]
+  },
+  "patch": {
+    "pT": 2,
+    "pS": 1,
+    "pA": 16,
+    "pR": 16
+  },
+  "mask_ratio": 0.9,
+  "encoder": {
+    "hidden_dim": 384,
+    "layers": 8,
+    "heads": 6
+  },
+  "decoder": {
+    "hidden_dim": 256,
+    "layers": 4,
+    "heads": 4
+  },
+  "runtime": {
+    "device": "cuda_if_available",
+    "precision": "bf16_or_fp16",
+    "batch_size": 1,
+    "grad_accum_steps": 8,
+    "num_workers": 2,
+    "pin_memory": true
+  },
+  "optimizer": {
+    "lr": 0.0001,
+    "weight_decay": 0.05,
+    "betas": [0.9, 0.95],
+    "grad_clip_norm": 1.0
+  },
+  "training": {
+    "max_steps": 10,
+    "log_every": 1,
+    "seed": 20260425
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "model": "RVFM-NextVolume-ChannelTrendBaseNoGateV0",
+  "next_residual_gate": "none",
+  "next_volume": {
+    "channel_trend_scales": {
+      "reflectivity_dbz": -0.5,
+      "velocity_sin": -0.25,
+      "velocity_cos": -0.5,
+      "spectrum_width_log": -0.5,
+      "zdr_db": -0.5,
+      "rhohv_logit": -0.5,
+      "phidp_sin": -0.5,
+      "phidp_cos": -0.5,
+      "valid_mask": -0.25
+    }
+  },
+  "input": {
+    "T": 6,
+    "S": 1,
+    "A": 128,
+    "R": 128,
+    "data_channels": [
+      "reflectivity_dbz",
+      "velocity_sin",
+      "velocity_cos",
+      "spectrum_width_log",
+      "zdr_db",
+      "rhohv_logit",
+      "phidp_sin",
+      "phidp_cos",
+      "valid_mask"
+    ],
+    "aux_channels": [
+      "range_norm",
+      "range_log",
+      "azimuth_sin",
+      "azimuth_cos",
+      "elevation_sin",
+      "elevation_cos",
+      "beam_height_norm",
+      "local_time_sin",
+      "local_time_cos",
+      "nyquist_norm"
+    ]
+  },
+  "patch": {
+    "pT": 1,
+    "pS": 1,
+    "pA": 16,
+    "pR": 16
+  },
+  "mask_ratio": 0.0,
+  "encoder": {
+    "hidden_dim": 384,
+    "layers": 8,
+    "heads": 6
+  },
+  "decoder": {
+    "hidden_dim": 256,
+    "layers": 4,
+    "heads": 4
+  },
+  "position": {
+    "max_time_tokens": 8,
+    "max_sweep_tokens": 2,
+    "max_azimuth_tokens": 16,
+    "max_range_tokens": 16
+  },
+  "runtime": {
+    "device": "cuda_if_available",
+    "precision": "bf16_or_fp16",
+    "batch_size": 1,
+    "grad_accum_steps": 8,
+    "num_workers": 2,
+    "pin_memory": true
+  },
+  "optimizer": {
+    "lr": 0.0001,
+    "weight_decay": 0.05,
+    "betas": [0.9, 0.95],
+    "grad_clip_norm": 1.0
+  },
+  "loss": {
+    "channel_weights": {
+      "reflectivity_dbz": 6.0,
+      "velocity_sin": 1.0,
+      "velocity_cos": 1.0,
+      "spectrum_width_log": 0.5,
+      "zdr_db": 0.25,
+      "rhohv_logit": 0.5,
+      "phidp_sin": 0.25,
+      "phidp_cos": 0.25,
+      "valid_mask": 0.1
+    }
+  },
+  "sampling": {
+    "replacement": true,
+    "case_class_weights": {
+      "MIXED_PRECIP_BIO": 4.0,
+      "H0_PRECIP": 3.0,
+      "H0_CLUTTER_AP": 2.0,
+      "H1_STRESSED_REAL": 4.0,
+      "H1_REAL_WEAK": 2.0,
+      "H1_SYNTH_INJECTED": 2.0
+    }
+  },
+  "data_filter": {
+    "min_target_reflectivity_valid_fraction": 0.5,
+    "min_next_reflectivity_persistence_mse": 0.001,
+    "require_real_target": true
+  },
+  "training": {
+    "max_steps": 1000,
+    "log_every": 25,
+    "seed": 20260425
+  },
+  "validation": {
+    "enabled": true,
+    "splits": ["validation"],
+    "every_steps": 50,
+    "patience": 6,
+    "min_delta": 0.0,
+    "metric": "weighted_loss_over_persistence_baseline",
+    "save_best": true
+  }
+}

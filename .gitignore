@@ -1,0 +1,17 @@
+.pytest_cache/
+__pycache__/
+*.py[cod]
+
+# Local radar data and generated benchmark artifacts.
+data/aerotrack/raw/
+data/aerotrack/derived/
+data/aerotrack/external/
+runs/
+
+# Temporary/incomplete downloads.
+*.part
+
+# Local environment files.
+.venv/
+.env
+.DS_Store

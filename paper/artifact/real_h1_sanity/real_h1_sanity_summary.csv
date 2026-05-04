@@ -1,0 +1,5 @@
+method,available_case_count,sanity_alert_count,mean_p_bio_mean,median_cells_gt_threshold,min_cells_gt_threshold,median_cells_gt_0_9,max_p_bio_max,sanity_alert_rate
+aerotrack_current,8,8,0.6511271744966507,4601.5,2117,1822.0,0.9911149740219116,1.0
+fixed_threshold,8,8,0.6511271744966507,4601.5,2117,1822.0,0.9911149740219116,1.0
+naive_smoother,8,8,0.6511271744966507,4601.5,2117,1822.0,0.9911149740219116,1.0
+scan_local,8,8,0.6511271744966507,4601.5,2117,1822.0,0.9911149740219116,1.0

@@ -1,0 +1,20 @@
+{
+  "dataset_name": "rvfm_pretrain_v0",
+  "manifest": "manifests/cases_v0.jsonl",
+  "out_dir": "data/rvfm_shards",
+  "format": "npz_bootstrap",
+  "reader": {
+    "engine": "auto",
+    "skip_mdm_files": true,
+    "max_files_per_case": 6
+  },
+  "tensor": {
+    "sweep_count": 1,
+    "target_time": 6,
+    "target_azimuth": 256,
+    "target_range": 256,
+    "range_max_m": 150000.0,
+    "beam_height_max_m": 5000.0
+  }
+}
+

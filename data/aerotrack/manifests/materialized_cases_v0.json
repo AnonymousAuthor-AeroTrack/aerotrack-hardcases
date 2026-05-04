@@ -1,0 +1,131 @@
+{
+  "benchmark_id": "aerotrack_materialized_local",
+  "cases": [
+    {
+      "case_id": "ktlx_20230425_0300_candidate",
+      "category": "migration_corridor_candidate_user_review_required",
+      "end_utc": "2023-04-25T03:30:00Z",
+      "label_policy": "unlabeled_public_level2",
+      "local_paths": [
+        "data/aerotrack/raw/ktlx_20230425_0300_candidate/KTLX20230425_030349_V06",
+        "data/aerotrack/raw/ktlx_20230425_0300_candidate/KTLX20230425_030945_V06",
+        "data/aerotrack/raw/ktlx_20230425_0300_candidate/KTLX20230425_031541_V06",
+        "data/aerotrack/raw/ktlx_20230425_0300_candidate/KTLX20230425_032145_V06",
+        "data/aerotrack/raw/ktlx_20230425_0300_candidate/KTLX20230425_032747_V06"
+      ],
+      "notes": "Seed case for ingest bring-up; verify biological content before using in claims.",
+      "site_id": "KTLX",
+      "source_uris": [
+        "https://unidata-nexrad-level2.s3.amazonaws.com/2023/04/25/KTLX/KTLX20230425_030349_V06",
+        "https://unidata-nexrad-level2.s3.amazonaws.com/2023/04/25/KTLX/KTLX20230425_030945_V06",
+        "https://unidata-nexrad-level2.s3.amazonaws.com/2023/04/25/KTLX/KTLX20230425_031541_V06",
+        "https://unidata-nexrad-level2.s3.amazonaws.com/2023/04/25/KTLX/KTLX20230425_032145_V06",
+        "https://unidata-nexrad-level2.s3.amazonaws.com/2023/04/25/KTLX/KTLX20230425_032747_V06"
+      ],
+      "start_utc": "2023-04-25T03:00:00Z"
+    },
+    {
+      "case_id": "ktlx_20230115_1800_candidate",
+      "category": "low_biology_or_weather_control_candidate_user_review_required",
+      "end_utc": "2023-01-15T18:30:00Z",
+      "label_policy": "unlabeled_public_level2",
+      "local_paths": [
+        "data/aerotrack/raw/ktlx_20230115_1800_candidate/KTLX20230115_180110_V06",
+        "data/aerotrack/raw/ktlx_20230115_1800_candidate/KTLX20230115_180752_V06",
+        "data/aerotrack/raw/ktlx_20230115_1800_candidate/KTLX20230115_181434_V06",
+        "data/aerotrack/raw/ktlx_20230115_1800_candidate/KTLX20230115_182117_V06",
+        "data/aerotrack/raw/ktlx_20230115_1800_candidate/KTLX20230115_182800_V06"
+      ],
+      "notes": "Candidate negative/control case; inspect weather and bioscatter content before using as a labeled negative.",
+      "site_id": "KTLX",
+      "source_uris": [
+        "https://unidata-nexrad-level2.s3.amazonaws.com/2023/01/15/KTLX/KTLX20230115_180110_V06",
+        "https://unidata-nexrad-level2.s3.amazonaws.com/2023/01/15/KTLX/KTLX20230115_180752_V06",
+        "https://unidata-nexrad-level2.s3.amazonaws.com/2023/01/15/KTLX/KTLX20230115_181434_V06",
+        "https://unidata-nexrad-level2.s3.amazonaws.com/2023/01/15/KTLX/KTLX20230115_182117_V06",
+        "https://unidata-nexrad-level2.s3.amazonaws.com/2023/01/15/KTLX/KTLX20230115_182800_V06"
+      ],
+      "start_utc": "2023-01-15T18:00:00Z"
+    }
+  ],
+  "fetch_rows": [
+    {
+      "bucket": "unidata-nexrad-level2",
+      "case": {
+        "case_id": "ktlx_20230425_0300_candidate",
+        "category": "migration_corridor_candidate_user_review_required",
+        "end_utc": "2023-04-25T03:30:00Z",
+        "label_policy": "unlabeled_public_level2",
+        "local_paths": [],
+        "notes": "Seed case for ingest bring-up; verify biological content before using in claims.",
+        "site_id": "KTLX",
+        "source_uris": [
+          "s3://unidata-nexrad-level2/2023/04/25/KTLX/"
+        ],
+        "start_utc": "2023-04-25T03:00:00Z"
+      },
+      "dry_run": false,
+      "local_paths": [
+        "data/aerotrack/raw/ktlx_20230425_0300_candidate/KTLX20230425_030349_V06",
+        "data/aerotrack/raw/ktlx_20230425_0300_candidate/KTLX20230425_030945_V06",
+        "data/aerotrack/raw/ktlx_20230425_0300_candidate/KTLX20230425_031541_V06",
+        "data/aerotrack/raw/ktlx_20230425_0300_candidate/KTLX20230425_032145_V06",
+        "data/aerotrack/raw/ktlx_20230425_0300_candidate/KTLX20230425_032747_V06"
+      ],
+      "prefix": "2023/04/25/KTLX/",
+      "selected_keys": [
+        "2023/04/25/KTLX/KTLX20230425_030349_V06",
+        "2023/04/25/KTLX/KTLX20230425_030945_V06",
+        "2023/04/25/KTLX/KTLX20230425_031541_V06",
+        "2023/04/25/KTLX/KTLX20230425_032145_V06",
+        "2023/04/25/KTLX/KTLX20230425_032747_V06"
+      ],
+      "source_urls": [
+        "https://unidata-nexrad-level2.s3.amazonaws.com/2023/04/25/KTLX/KTLX20230425_030349_V06",
+        "https://unidata-nexrad-level2.s3.amazonaws.com/2023/04/25/KTLX/KTLX20230425_030945_V06",
+        "https://unidata-nexrad-level2.s3.amazonaws.com/2023/04/25/KTLX/KTLX20230425_031541_V06",
+        "https://unidata-nexrad-level2.s3.amazonaws.com/2023/04/25/KTLX/KTLX20230425_032145_V06",
+        "https://unidata-nexrad-level2.s3.amazonaws.com/2023/04/25/KTLX/KTLX20230425_032747_V06"
+      ]
+    },
+    {
+      "bucket": "unidata-nexrad-level2",
+      "case": {
+        "case_id": "ktlx_20230115_1800_candidate",
+        "category": "low_biology_or_weather_control_candidate_user_review_required",
+        "end_utc": "2023-01-15T18:30:00Z",
+        "label_policy": "unlabeled_public_level2",
+        "local_paths": [],
+        "notes": "Candidate negative/control case; inspect weather and bioscatter content before using as a labeled negative.",
+        "site_id": "KTLX",
+        "source_uris": [
+          "s3://unidata-nexrad-level2/2023/01/15/KTLX/"
+        ],
+        "start_utc": "2023-01-15T18:00:00Z"
+      },
+      "dry_run": false,
+      "local_paths": [
+        "data/aerotrack/raw/ktlx_20230115_1800_candidate/KTLX20230115_180110_V06",
+        "data/aerotrack/raw/ktlx_20230115_1800_candidate/KTLX20230115_180752_V06",
+        "data/aerotrack/raw/ktlx_20230115_1800_candidate/KTLX20230115_181434_V06",
+        "data/aerotrack/raw/ktlx_20230115_1800_candidate/KTLX20230115_182117_V06",
+        "data/aerotrack/raw/ktlx_20230115_1800_candidate/KTLX20230115_182800_V06"
+      ],
+      "prefix": "2023/01/15/KTLX/",
+      "selected_keys": [
+        "2023/01/15/KTLX/KTLX20230115_180110_V06",
+        "2023/01/15/KTLX/KTLX20230115_180752_V06",
+        "2023/01/15/KTLX/KTLX20230115_181434_V06",
+        "2023/01/15/KTLX/KTLX20230115_182117_V06",
+        "2023/01/15/KTLX/KTLX20230115_182800_V06"
+      ],
+      "source_urls": [
+        "https://unidata-nexrad-level2.s3.amazonaws.com/2023/01/15/KTLX/KTLX20230115_180110_V06",
+        "https://unidata-nexrad-level2.s3.amazonaws.com/2023/01/15/KTLX/KTLX20230115_180752_V06",
+        "https://unidata-nexrad-level2.s3.amazonaws.com/2023/01/15/KTLX/KTLX20230115_181434_V06",
+        "https://unidata-nexrad-level2.s3.amazonaws.com/2023/01/15/KTLX/KTLX20230115_182117_V06",
+        "https://unidata-nexrad-level2.s3.amazonaws.com/2023/01/15/KTLX/KTLX20230115_182800_V06"
+      ]
+    }
+  ]
+}

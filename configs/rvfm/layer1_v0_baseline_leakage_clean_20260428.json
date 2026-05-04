@@ -1,0 +1,30 @@
+{
+  "baseline_name": "rvfm_layer1_v0_prototype_leakage_clean",
+  "baseline_version": "2026-04-28",
+  "model_config": "configs/rvfm/rvfm_next_channel_trend_base_no_gate_v0.json",
+  "checkpoint": "runs/rvfm/next_scaled_case_pyart_merged_channel_trend_base_no_gate_20260427_095615/rvfm_next_volume_best.pt",
+  "shard_root": "data/rvfm_patch_truth_event_v3_h0_rebalanced_plus_bg_shortpad_20260427",
+  "transfer_run_dir": "runs/rvfm/layer1_paper_gap_closeout_20260427/leakage_clean_scores",
+  "event_scores": "runs/rvfm/layer1_paper_gap_closeout_20260427/leakage_clean_scores/patch_transfer_event_scores_leakage_clean.csv",
+  "patch_scores": "runs/rvfm/layer1_paper_gap_closeout_20260427/leakage_clean_scores/patch_transfer_patch_scores_leakage_clean.csv",
+  "boundary_cases": "runs/rvfm/patch_transfer_event_injection_v3_h0_rebalanced_finite_sample_20260427/event_panels/boundary_cases.csv",
+  "selected": {
+    "feature_set": "raw_rvfm",
+    "event_scorer": "large_component_mass_top3",
+    "target_fpr": 0.05,
+    "threshold_policy": "finite_sample_conservative"
+  },
+  "reference": {
+    "feature_set": "raw_rvfm",
+    "event_scorer": "large_component_top3_mean",
+    "target_fpr": 0.05,
+    "threshold_policy": "finite_sample_conservative"
+  },
+  "criteria": {
+    "max_boundary_alerts": 0,
+    "max_test_h0_fpr": 0.0,
+    "min_test_h1_pd": 1.0,
+    "max_validation_h0_alerts": 0
+  },
+  "notes": "Leakage-clean Layer 1 v0 prototype baseline after removing cross-split derived background-window cases from the event scoring set."
+}

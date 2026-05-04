@@ -1,0 +1,48 @@
+[project]
+name = "aerotrack"
+version = "0.1.0"
+description = "Temporal reliability and stress benchmarking utilities for radar aeroecology."
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = [
+  "numpy>=1.23,<2.0",
+  "pandas>=2.0,<3.0",
+  "xarray>=2023.1",
+  "matplotlib>=3.7",
+]
+
+[project.optional-dependencies]
+radar = [
+  "xradar>=0.11",
+  "arm_pyart>=2.2",
+  "cmweather",
+  "dask",
+  "netcdf4",
+  "h5netcdf",
+]
+rvfm = [
+  "torch>=2.2,<3.0",
+]
+dev = [
+  "pytest>=7.0",
+  "pytest-cov>=4.0",
+  "mlcroissant>=1.0",
+]
+
+[tool.pytest.ini_options]
+addopts = "-q --maxfail=1"
+testpaths = ["tests"]
+filterwarnings = [
+  "ignore::UserWarning",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.coverage.run]
+source = ["src"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_empty = true

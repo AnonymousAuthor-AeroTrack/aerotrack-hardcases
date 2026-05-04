@@ -1,0 +1,17 @@
+{
+  "benchmark_id": "aerotrack_v0_smoke",
+  "description": "Minimal local benchmark manifest for AeroTrack implementation smoke tests.",
+  "cases": [
+    {
+      "case_id": "synthetic_smoke",
+      "site_id": "SYN",
+      "start_utc": "2026-04-23T00:00:00Z",
+      "end_utc": "2026-04-23T00:07:00Z",
+      "category": "synthetic_low_snr_bioscatter",
+      "source_uris": [],
+      "local_paths": [],
+      "label_policy": "synthetic_cell_mask",
+      "notes": "Synthetic weak biological path used to validate pipeline wiring without network or optional radar readers."
+    }
+  ]
+}

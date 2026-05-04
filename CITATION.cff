@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+title: "AeroTrack HardCases"
+message: "Cite this benchmark if you use it for radar aeroecology method evaluation."
+type: software
+authors:
+  - name: "AeroTrack HardCases Contributors"
+version: "0.1.0"
+repository-code: "https://github.com/AnonymousAuthor-AeroTrack/aerotrack-hardcases"
+date-released: "2026-04-24"
