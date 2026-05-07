@@ -258,6 +258,8 @@
     }
   ],
   "rai:dataCollection": "The prototype uses public NEXRAD-derived weather-radar volumes and generated synthetic-in-real stress cases. It does not include personal data or human-subject data.",
+  "rai:dataSocialImpact": "Potential positive impacts include more reliable evaluation of radar-aeroecology methods, improved uncertainty reporting, and better stress testing before ecological or operational claims are made from weather-radar-derived biological products. Potential negative impacts include overinterpreting prototype scores as ecological ground truth, making unsupported species-level or taxonomic claims, or using uncertain radar-derived outputs for operational decisions without expert review. Mitigations include hard-negative controls, finite-sample uncertainty reporting, explicit non-claims, public benchmark code, and documentation that synthetic-in-real positives are controlled stress cases rather than ecological truth.",
+  "rai:hasSyntheticData": true,
   "rai:dataUseCases": [
     "Stress-test event-level biological weather-radar inference under low-SNR synthetic positives and hard H0 controls.",
     "Validate scorer, threshold-policy, leakage-audit, and Layer 1 feature-interface plumbing before scaling to expert-reviewed ecological cases."

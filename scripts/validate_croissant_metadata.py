@@ -18,6 +18,8 @@ REQUIRED_TOP_LEVEL = {
     "distribution",
     "isBasedOn",
     "rai:dataCollection",
+    "rai:dataSocialImpact",
+    "rai:hasSyntheticData",
     "rai:dataUseCases",
     "rai:dataLimitations",
     "rai:personalSensitiveInformation",
@@ -90,6 +92,9 @@ def validate_metadata(path: Path) -> dict[str, Any]:
             fields = item.get("field", [])
             if not isinstance(fields, list) or not fields:
                 errors.append(f"cr:recordSet[{idx}] must contain at least one field")
+
+    if not isinstance(metadata.get("rai:hasSyntheticData"), bool):
+        errors.append("rai:hasSyntheticData must be a boolean")
 
     if errors:
         raise ValueError("; ".join(errors))

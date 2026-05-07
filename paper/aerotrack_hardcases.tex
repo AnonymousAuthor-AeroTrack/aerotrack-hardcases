@@ -13,6 +13,12 @@
 \usepackage{url}
 \usepackage{xcolor}
 
+\setlength{\textfloatsep}{8pt plus 1pt minus 2pt}
+\setlength{\floatsep}{7pt plus 1pt minus 2pt}
+\setlength{\intextsep}{7pt plus 1pt minus 2pt}
+\setlength{\abovecaptionskip}{3pt}
+\setlength{\belowcaptionskip}{0pt}
+
 \newcommand{\hardcases}{\textsc{AeroTrack HardCases}}
 \newcommand{\layerone}{Layer 1}
 \newcommand{\rvfm}{RVFM}
@@ -446,9 +452,8 @@ We therefore treat the current result as a closeout gate for the benchmark and \
 \subsection{Compute and Storage}
 
 The closeout and representation comparisons in Table~\ref{tab:results} operate primarily on a cached tensor-shard artifact, while the direct Level-II fixed-threshold and naive-smoothing rows rerun the moment baselines from Level-II files.
-The selected prototype shard root is 1.4 GB expanded on disk and 916 MB as a compressed release asset; the paper closeout release asset is 127 MB compressed and expands to 1.4 GB including score-table artifacts; the direct Level-II baseline output subdirectory is 81 MB; and the selected RVFM checkpoint/run directory is 134 MB.
-The selected RVFM checkpoint was produced on a single CUDA workstation; the run telemetry records CUDA execution and a 1,500-step configured training budget, with the selected checkpoint taken from the logged prototype run.
-The direct Level-II baseline run completed in 5,034 seconds on the same workstation with zero per-case failures.
+The selected prototype shard root is 1.4 GB expanded on disk and 916 MB compressed; the paper closeout asset is 127 MB compressed and expands to 1.4 GB; the direct Level-II baseline output is 81 MB; and the selected RVFM checkpoint/run directory is 134 MB.
+The RVFM checkpoint and direct Level-II baseline were produced on a single CUDA workstation; the direct run completed in 5,034 seconds with zero per-case failures.
 
 \section{Discussion}
 
@@ -467,37 +472,14 @@ The long-term AeroTrack goal is a calibrated observatory of the aerial biosphere
 \section{Limitations}
 \label{sec:limitations}
 
-\paragraph{Prototype scale.}
-The current benchmark prototype is not yet a publication-grade frozen dataset.
-It does not yet contain the full planned 72-case v0 manifest with independent expert review.
-
-\paragraph{Synthetic positives.}
-Current positive detections are measured on synthetic-injection H1 cases.
-Synthetic-in-real injection preserves real H0 backgrounds but is not a substitute for real weak migration validation.
-
-\paragraph{Real-H1 sanity scope.}
-The artifact includes a contextual sanity summary for eight pre-existing strong-H1 candidate windows, but these cases are not expert-adjudicated ecological truth and are not included in the main Pd/FPR gate.
-
-\paragraph{Ecological validity.}
-The current results do not establish ecological validity across migration, insect, weather, and clutter regimes.
-
-\paragraph{No species inference.}
-The benchmark does not support species identification and should not be used to claim taxonomic inference beyond broad biological/unknown categories.
-
-\paragraph{Finite-sample uncertainty.}
-The prototype test set is small.
-Zero false alerts and six of six positive detections have wide confidence intervals and should be interpreted as engineering closeout evidence, not a final population estimate.
-
-\paragraph{No scaled foundation model claim.}
-\layerone{} is a prototype representation and scoring substrate.
-It is not yet a radar foundation model trained on millions of volumes.
-
-\paragraph{No replacement of existing tools.}
-The benchmark is complementary to bioRad, BirdCast, MistNet, and related radar-aeroecology workflows.
-
-\paragraph{Baseline scope.}
-The current fixed-threshold and naive-smoother comparisons include both tensor-shard proxy baselines and direct Level-II moment-domain reruns.
-They are still simple heuristic baselines rather than full operational aeroecology systems; a full benchmark release should additionally include bioRad/vol2bird, MistNet-like precipitation masking where legally and practically available, and scan-local learned baselines.
+\hardcases{} v0.1 is a scoped prototype rather than a publication-grade frozen ecological dataset.
+It does not yet contain the full planned 72-case v0 manifest with independent expert review, and the main positive detections are measured on synthetic-in-real H1 cases.
+Those injections preserve real H0 backgrounds but are not a substitute for real weak migration validation.
+The artifact also includes a contextual sanity summary for eight pre-existing strong-H1 candidate windows, but these cases are not expert-adjudicated ecological truth and are not included in the main Pd/FPR gate.
+The benchmark does not establish ecological validity across migration, insect, weather, and clutter regimes; it does not support species identification; and it should not be used to claim taxonomic inference beyond broad biological/unknown categories.
+Because the prototype test set is small, zero false alerts and 6/6 positive detections have wide confidence intervals and should be interpreted as engineering closeout evidence rather than a final population estimate.
+\layerone{} is a prototype representation and scoring substrate, not a radar foundation model trained on millions of volumes.
+Finally, the fixed-threshold and naive-smoother comparisons are simple heuristic baselines rather than full operational aeroecology systems; a full benchmark release should additionally include bioRad/vol2bird, MistNet-like precipitation masking where available, and scan-local learned baselines.
 
 \bibliographystyle{plainnat}
 \bibliography{references}
